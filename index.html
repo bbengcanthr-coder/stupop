@@ -176,6 +176,22 @@ dialog::backdrop{background:#10182873;-webkit-backdrop-filter:blur(3px);backdrop
 .sh button:disabled{opacity:.45}.sh .dg{color:#d92d20}.sh small{margin-left:6px}
 .ch{margin-bottom:12px;gap:10px}
 textarea:focus-visible,input:focus-visible{outline:0}
+.sn{position:relative;margin-top:8px;border-radius:16px;overflow:hidden;background:var(--l)}
+.sn img,.sn iframe{margin-top:0!important}
+.sn.b img{filter:blur(24px);transform:scale(1.2);pointer-events:none;min-height:150px}
+.vb{height:170px}
+.rv{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;background:#101828a6;text-align:center;font-weight:500;z-index:1}
+.sn.b .rv{display:flex}.rv svg{width:26px;height:26px;margin-bottom:2px}.rv small{opacity:.8;font-size:12px}
+.cw{margin-top:6px}.cwh{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border:1px solid var(--l);border-radius:12px;background:var(--b)}
+.cwh span{display:flex;gap:8px;align-items:center;font-weight:500;min-width:0}.cwh svg{width:18px;height:18px;flex:none;color:#b54708}
+.cwh button{flex:none;color:var(--p);font-weight:500;padding:4px 10px;border:1px solid var(--l);border-radius:8px;background:var(--c)}
+.cwb{display:none}.cw.o .cwb{display:block}
+.opt{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:14px;color:var(--g)}.opt label{display:flex;gap:6px;align-items:center;cursor:pointer}.opt input{accent-color:var(--pb)}
+.fs{display:flex;gap:18px;margin-top:12px}.fs button{color:var(--g);font-size:14px}.fs b{color:var(--t);font-weight:600}
+.bg{margin-left:8px;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--b);border:1px solid var(--l);color:var(--g)}
+.pb.gh,.pa .pb.gh{background:var(--c);color:var(--t);border:1px solid var(--l)}
+.pb.sm{padding:6px 14px;font-size:13px;flex:none}.it.row{align-items:center}
+.acts{max-width:340px}.acts .k.on svg{fill:currentColor}
 </style>
 </head>
 <body>
@@ -207,7 +223,7 @@ textarea:focus-visible,input:focus-visible{outline:0}
 <div id="toast"></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbzJHYQt3O0lG36YT5DTN_EVkV-EACcb6bOOTqbX6BP-aIRM5GohgUEAmfFt9c6qoWM/exec';
+const API='https://script.google.com/macros/s/AKfycbxqyauFtPtQSbO6dxNhBwRMjQFoU7yeZu2zvbQdg00H69TzT1Z-i6Bi4vrZO-Gkb_qb/exec';
 const $=q=>document.querySelector(q),main=$('#main');
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
@@ -215,7 +231,7 @@ const I={home:ic('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'),sr:ic('<circle cx=
 msg:ic('<path d="M3 5h18v12H8l-5 4z"/>'),me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
 heart:ic('<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>'),rt:ic('<path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/>'),
 cm:ic('<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>'),img:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L5 20"/>'),
-send:ic('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),ed:ic('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'),tr:ic('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'),mo:ic('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>')};
+send:ic('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),ed:ic('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'),tr:ic('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'),mo:ic('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'),wa:ic('<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>'),eye:ic('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),bk:ic('<path d="M6 3h12v18l-6-4-6 4z"/>')};
 let A=JSON.parse(localStorage.accs||'{}'),cu=localStorage.cu,adding=0,C={},TT={},PM={},R=0,timer,unread=0;
 if(!A[cu]&&localStorage.me){const o=JSON.parse(localStorage.me);A[o.u]=o;cu=o.u}
 let RP,TG,NQ,TL,JT={};const rst=()=>{C={};TT={}},stale=()=>{TT={}},M=()=>A[cu],save=()=>{localStorage.accs=JSON.stringify(A);localStorage.cu=cu||''};
@@ -235,7 +251,9 @@ const sha256=s=>{const b=new TextEncoder().encode(s),l=b.length,N=l+72>>6<<4,W=n
 /* เว็บที่ไม่ใช่ HTTPS ไม่มี crypto.subtle → ใช้ตัวสำรอง ผลลัพธ์ตรงกันทุกประการ บัญชีเดิมล็อกอินได้ปกติ */
 const sha=async s=>{try{if(window.crypto&&crypto.subtle)return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){}return sha256(s)};
 const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'ตอนนี้':s<3600?~~(s/60)+' น.':s<864e2?~~(s/3600)+' ชม.':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
-const med=m=>!m?'':m[0]=='i'?`<img loading="lazy" decoding="async" alt="" data-z="${m.slice(2)}" src="https://lh3.googleusercontent.com/d/${m.slice(2)}=w640">`:`<iframe loading="lazy" allowfullscreen src="https://drive.google.com/file/d/${m.slice(2)}/preview"></iframe>`;
+const med=(m,sk)=>{if(!m)return'';const id=m.slice(2),b=sk&&!RV.has(sk),img=m[0]=='i',L='https://lh3.googleusercontent.com/d/'+id,
+ h=img?`<img loading="lazy" decoding="async" alt="" data-z="${id}" data-full="${L}=w640" src="${L}=w${b?24:640}">`:b?`<div class="vb" data-v="${id}"></div>`:`<iframe loading="lazy" allowfullscreen src="https://drive.google.com/file/d/${id}/preview"></iframe>`;
+ return sk?`<div class="sn ${b?'b':''}" data-sk="${sk}">${h}<button class="rv" data-rv="${sk}">${I.eye}<span>เนื้อหาละเอียดอ่อน</span><small>แตะเพื่อดู</small></button></div>`:h};
 const b64=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const shrink=(f,mx=1280)=>new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82).split(',')[1])};i.src=URL.createObjectURL(f)});
 const upload=async(f,mx)=>{const v=f.type[0]=='v';if(v&&f.size>15e6){toast('วิดีโอต้องไม่เกิน 15 MB');return null}
@@ -255,9 +273,9 @@ function drop(){delete A[cu];cu=Object.keys(A)[0];save();rst();boot();return nul
 function boot(){const a=!!M()&&!adding;$('#auth').hidden=a;$('#app').hidden=!a;$('#ac').hidden=!(adding&&M());clearInterval(boot.k);
  if(!a)return;$('#ha').innerHTML=av(M(),'s');$('#ha').onclick=accSheet;poll();boot.k=setInterval(()=>document.hidden||poll(),6e4);route()}
 function accSheet(){const d=$('#dlg');d.className='bs';
- d.innerHTML=`<div class="sh">${Object.values(A).map(a=>`<button data-sw="${E(a.u)}">${av(a,'s')}<span>${E(a.n)}<br><small class="x">@${E(a.u)}</small></span>${a.u==cu?'<span class="ck">✓</span>':''}</button>`).join('')}<button id="sa">${I.plus} เพิ่มบัญชี</button><button id="so" class="x">ออกจากระบบบัญชีนี้</button></div>`;
+ d.innerHTML=`<div class="sh">${Object.values(A).map(a=>`<button data-sw="${E(a.u)}">${av(a,'s')}<span>${E(a.n)}<br><small class="x">@${E(a.u)}</small></span>${a.u==cu?'<span class="ck">✓</span>':''}</button>`).join('')}<button id="sb">${I.bk} ที่บันทึกไว้</button><button id="sa">${I.plus} เพิ่มบัญชี</button><button id="so" class="x">ออกจากระบบบัญชีนี้</button></div>`;
  d.showModal();d.onclick=e=>{const s=e.target.closest('[data-sw]');if(s){cu=s.dataset.sw;save();rst();d.close();location.hash='';boot()}
-  else if(e.target.closest('#sa')){d.close();adding=1;boot()}else if(e.target.closest('#so')){d.close();drop()}else if(e.target==d)d.close()}}
+  else if(e.target.closest('#sb')){d.close();go('bm')}else if(e.target.closest('#sa')){d.close();adding=1;boot()}else if(e.target.closest('#so')){d.close();drop()}else if(e.target==d)d.close()}}
 
 /* การแจ้งเตือน */
 const seenK=()=>'seen_'+cu;
@@ -280,23 +298,23 @@ const swr=async(k,act,d,ok,draw,ttl=15e3)=>{if(!C[k]){const s=LS()[k];if(s)C[k]=
  if(had&&JSON.stringify(j)==JSON.stringify(C[k]))return;C[k]=j;draw(j);
  if(k=='feed'||k=='notif')try{const l=LS();l[k]=j;localStorage['c_'+cu]=JSON.stringify(l)}catch(e){}};
 function route(){if(!M()||adding)return;const h=location.hash.slice(1),i=h.indexOf('/'),v=i<0?h:h.slice(0,i),a=i<0?'':decodeURIComponent(h.slice(i+1));
- clearInterval(timer);const r=++R,ok=()=>r==R,nest=v=='p'||v=='chat'||(v=='u'&&a!=cu);document.body.classList.toggle('nest',nest);$('#back').hidden=!nest;
+ clearInterval(timer);const r=++R,ok=()=>r==R,nest=v=='p'||v=='chat'||v=='f'||v=='bm'||(v=='u'&&a!=cu);document.body.classList.toggle('nest',nest);$('#back').hidden=!nest;
  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.v==(v=='u'&&a==cu?'me':v)));
- if(!NQ){scrollTo(0,0);main.classList.remove('in');void main.offsetWidth;main.classList.add('in')}NQ=0;({'':home,search,notif,msg,chat,p:thread,u:prof}[v]||home)(a,ok);if(v=='notif')badge()}
+ if(!NQ){scrollTo(0,0);main.classList.remove('in');void main.offsetWidth;main.classList.add('in')}NQ=0;({'':home,search,notif,msg,chat,p:thread,u:prof,f:flist,bm:bmpage}[v]||home)(a,ok);if(v=='notif')badge()}
 
 /* feed */
 const rank=l=>{const s=l.map(p=>{const b=p.o||p,age=(Date.now()-p.ts)/36e5,e=(b.l||0)*2+(b.rp||0)*3+(b.q||0)*3+(b.c||0)*2;
  return[p,(e+1)**.6/(age+2)**.8*(.5+(JT[b.id]||(JT[b.id]=Math.random())))*(e<3&&age<6?1.5:1)]}).sort((x,y)=>y[1]-x[1]),n={};
  return s.map(([p,v])=>{const u=(p.o||p).u;n[u]=(n[u]||0)+1;return[p,v*.7**(n[u]-1)]}).sort((x,y)=>y[1]-x[1]).map(x=>x[0])};
-const acts=b=>`<div class="acts"><button data-a="c" data-id="${b.id}" aria-label="คอมเมนต์">${I.cm}<span>${b.c||''}</span></button><button class="r ${b.rm?'on':''}" data-a="r" data-id="${b.id}" aria-label="รีโพสต์">${I.rt}<span>${(b.rp+b.q)||''}</span></button><button class="l ${b.lm?'on':''}" data-a="l" data-id="${b.id}" aria-label="ถูกใจ">${I.heart}<span>${b.l||''}</span></button></div>`;
-const mini=o=>`<div class="hd"><b>${E(o.n)}</b><span>@${E(o.u)} · ${ago(o.ts)}</span></div><div class="tx">${tx(o.x)}</div>${med(o.m)}`;
+const acts=b=>`<div class="acts"><button data-a="c" data-id="${b.id}" aria-label="คอมเมนต์">${I.cm}<span>${b.c||''}</span></button><button class="r ${b.rm?'on':''}" data-a="r" data-id="${b.id}" aria-label="รีโพสต์">${I.rt}<span>${(b.rp+b.q)||''}</span></button><button class="l ${b.lm?'on':''}" data-a="l" data-id="${b.id}" aria-label="ถูกใจ">${I.heart}<span>${b.l||''}</span></button><button class="k ${b.bm?'on':''}" data-a="k" data-id="${b.id}" aria-label="บันทึกโพสต์">${I.bk}</button></div>`;
+const mini=o=>`<div class="hd"><b>${E(o.n)}</b><span>@${E(o.u)} · ${ago(o.ts)}</span></div>${o.cw?`<div class="tx x">${I.wa} ${E(o.cw)}</div>`:`<div class="tx">${tx(o.x)}</div>${med(o.m,o.s&&o.id)}`}`;
 function card(p,big){const rp=p.k=='r',b=rp?p.o:p;if(!b)return'';PM[b.id]=b;
- return `<article class="post ${big?"fx":""}" ${big?'':`data-t="${b.id}"`}>${rp?`<div class="rt">${I.rt}${E(p.n)} รีโพสต์</div>`:''}<div class="row">${av(b)}<div class="bd"><div class="hd"><b>${E(b.n)}</b><span>@${E(b.u)} · ${ago(b.ts)}${b.e?' · แก้ไขแล้ว':''}</span>${own(b)}</div><div class="tx">${tx(b.x)}</div>${med(b.m)}${b.k=='q'&&b.o?`<div class="qt" data-t="${b.o.id}">${mini(b.o)}</div>`:''}${acts(b)}</div></div></article>`}
+ return `<article class="post ${big?"fx":""}" ${big?'':`data-t="${b.id}"`}>${rp?`<div class="rt">${I.rt}${E(p.n)} รีโพสต์</div>`:''}<div class="row">${av(b)}<div class="bd"><div class="hd"><b>${E(b.n)}</b><span>@${E(b.u)} · ${ago(b.ts)}${b.e?' · แก้ไขแล้ว':''}</span>${own(b)}</div>${cwx(b,`<div class="tx">${tx(b.x)}</div>${med(b.m,b.s&&b.id)}${b.k=='q'&&b.o?`<div class="qt" data-t="${b.o.id}">${mini(b.o)}</div>`:''}`)}${acts(b)}</div></div></article>`}
 const cmt=(c,s)=>{PM[c.id]=c;return `<article class="post cm ${s?'sub':''}"><div class="row">${av(c,'s')}<div class="bd"><div class="hd"><b>${E(c.n)}</b><span>@${E(c.u)} · ${ago(c.ts)}${c.e?' · แก้ไขแล้ว':''}</span>${own(c)}</div><div class="tx">${tx(c.x)}</div>${med(c.m)}<div class="acts"><button class="l ${c.lm?'on':''}" data-a="l" data-id="${c.id}" aria-label="ถูกใจ">${I.heart}<span>${c.l||''}</span></button><button data-rp="${c.id}" data-un="${E(c.u)}" aria-label="ตอบกลับ">${I.cm}<span>ตอบกลับ</span></button></div></div></div></article>`};
 const dedupe=l=>{const s=new Set;return l.filter(p=>{const k=p.k=='r'&&p.o?p.o.id:p.id;return s.has(k)?0:s.add(k)})};
 function home(a,ok){T('หน้าแรก');const m=localStorage.fm||'r';
- swr('feed','feed',{},ok,j=>{const f0=p=>p.u==cu&&p.ts>Date.now()-6e4,l=dedupe(m=='r'?rank(j.p):[...j.p].sort((a,b)=>b.ts-a.ts)).sort((a,b)=>f0(b)-f0(a));
- main.innerHTML=`<div class="seg"><button data-m="r" class="${m=='r'?'on':''}">สำหรับคุณ</button><button data-m="n" class="${m=='n'?'on':''}">ล่าสุด</button></div><div class="top" data-c>${av(M(),'s')}<span>เกิดอะไรขึ้นบ้าง?</span></div>`+(l.map(p=>card(p)).join('')||'<p class="em">ยังไม่มีโพสต์ เป็นคนแรกเลย</p>')})}
+ swr(m=='f'?'feedf':'feed','feed',m=='f'?{fl:1}:{},ok,j=>{const f0=p=>p.u==cu&&p.ts>Date.now()-6e4,l=dedupe(m=='r'?rank(j.p):[...j.p].sort((a,b)=>b.ts-a.ts)).sort((a,b)=>f0(b)-f0(a));
+ main.innerHTML=`<div class="seg"><button data-m="r" class="${m=='r'?'on':''}">สำหรับคุณ</button><button data-m="n" class="${m=='n'?'on':''}">ล่าสุด</button><button data-m="f" class="${m=='f'?'on':''}">ติดตาม</button></div><div class="top" data-c>${av(M(),'s')}<span>เกิดอะไรขึ้นบ้าง?</span></div>`+(l.map(p=>card(p)).join('')||(m=='f'?'<p class="em">ยังไม่มีโพสต์จากคนที่คุณติดตาม<br>ลองค้นหาแล้วกดติดตามผู้คนดู</p>':'<p class="em">ยังไม่มีโพสต์ เป็นคนแรกเลย</p>'))})}
 
 /* คอมเมนต์: หน้าเธรดแยก ฟีดไม่รก + ตอบกลับคอมเมนต์ */
 function thread(id,ok){T('โพสต์');let cs=[],tgt='',op=new Set;
@@ -321,16 +339,16 @@ function search(q,ok){T('ค้นหา');let k;
  $('#si').oninput=()=>{clearTimeout(k);k=setTimeout(go2,350)};$('#sf').onsubmit=e=>{e.preventDefault();go2()};if(q)go2();else $('#si').focus()}
 
 /* แจ้งเตือน */
-function notif(a,ok){T('การแจ้งเตือน');const s=+localStorage[seenK()]||0,W={l:['ถูกใจโพสต์ของคุณ','heart',''],r:['รีโพสต์โพสต์ของคุณ','rt','r'],q:['อ้างอิงโพสต์ของคุณ','rt','r'],c:['ตอบกลับโพสต์ของคุณ','cm','c'],w:['ตอบกลับคอมเมนต์ของคุณ','cm','c']};
- swr('notif','notif',{},ok,j=>{main.innerHTML=j.n.map(x=>`<div class="nt ${x.ts>s?'nw':''}" data-t="${x.id}"><div class="ni ${W[x.k][2]}">${I[W[x.k][1]]}</div><div class="bd"><b>${E(x.n)}</b> ${W[x.k][0]}<div class="tx">${E(x.x)}</div><small class="x">${ago(x.ts)}</small></div></div>`).join('')||'<p class="em">ยังไม่มีการแจ้งเตือน</p>';
+function notif(a,ok){T('การแจ้งเตือน');const s=+localStorage[seenK()]||0,W={f:['เริ่มติดตามคุณ','me',''],l:['ถูกใจโพสต์ของคุณ','heart',''],r:['รีโพสต์โพสต์ของคุณ','rt','r'],q:['อ้างอิงโพสต์ของคุณ','rt','r'],c:['ตอบกลับโพสต์ของคุณ','cm','c'],w:['ตอบกลับคอมเมนต์ของคุณ','cm','c']};
+ swr('notif','notif',{},ok,j=>{main.innerHTML=j.n.map(x=>`<div class="nt ${x.ts>s?'nw':''}" ${x.k=='f'?`data-u="${x.u}"`:`data-t="${x.id}"`}><div class="ni ${W[x.k][2]}">${I[W[x.k][1]]}</div><div class="bd"><b>${E(x.n)}</b> ${W[x.k][0]}${x.x?`<div class="tx">${E(x.x)}</div>`:''}<small class="x">${ago(x.ts)}</small></div></div>`).join('')||'<p class="em">ยังไม่มีการแจ้งเตือน</p>';
   if(j.n[0]){localStorage[seenK()]=j.n[0].ts;unread=0;badge()}})}
 
 /* โปรไฟล์ + ไบโอ + รูป + ลิงก์ */
 const lks=s=>s?`<div class="lks">${String(s).split(/\s+/).filter(u=>/^https?:\/\//.test(u)).map(u=>`<a href="${E(u)}" target="_blank" rel="noopener noreferrer nofollow">${E(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,34))}</a>`).join('')}</div>`:'';
 function prof(u,ok){T('โปรไฟล์');const own=u==cu;
  swr('u_'+u,'prof',{u},ok,j=>{if(own){Object.assign(M(),{n:j.n,b:j.b,a:j.a,lk:j.lk});save();$('#ha').innerHTML=av(M(),'s')}
-  main.innerHTML=`<div class="pf"><div class="row">${av(j,'xl')}<div class="bd"><b>${E(j.n)}</b><br><span class="x">@${E(j.u)}</span></div></div>${j.b?`<div class="bio">${tx(j.b)}</div>`:own?'<div class="bio x">ยังไม่มีไบโอ</div>':''}${lks(j.lk)}<div style="margin-top:10px"><small>เข้าร่วมเมื่อ ${new Date(+j.ts).toLocaleDateString('th-TH',{month:'long',year:'numeric'})} · ${j.p.length} โพสต์</small></div>
-  <div class="pa">${own?'<button class="pb" id="pe">แก้ไขโปรไฟล์</button><button id="ps">สลับบัญชี</button>':`<button class="pb" data-go="${E(j.u)}">ส่งข้อความ</button>`}</div></div>`+(j.p.map(p=>card(p)).join('')||'<p class="em">ยังไม่มีโพสต์</p>');
+  main.innerHTML=`<div class="pf"><div class="row">${av(j,'xl')}<div class="bd"><b>${E(j.n)}</b><br><span class="x">@${E(j.u)}</span>${j.fb&&!own?'<span class="bg">ติดตามคุณ</span>':''}</div></div>${j.b?`<div class="bio">${tx(j.b)}</div>`:own?'<div class="bio x">ยังไม่มีไบโอ</div>':''}${lks(j.lk)}<div class="fs"><button data-f="${E(j.u)}/in"><b id="fo">${j.fo||0}</b> ผู้ติดตาม</button><button data-f="${E(j.u)}/out"><b>${j.fg||0}</b> กำลังติดตาม</button></div><div style="margin-top:10px"><small>เข้าร่วมเมื่อ ${new Date(+j.ts).toLocaleDateString('th-TH',{month:'long',year:'numeric'})} · ${j.p.length} โพสต์</small></div>
+  <div class="pa">${own?'<button class="pb" id="pe">แก้ไขโปรไฟล์</button><button data-bp>${I.bk} ที่บันทึกไว้</button><button id="ps">สลับบัญชี</button>':`<button class="pb ${j.fm?'gh':''}" data-fl="${E(j.u)}" ${j.fb?'data-bk=1':''}>${j.fm?'กำลังติดตาม':j.fb?'ติดตามกลับ':'ติดตาม'}</button><button data-go="${E(j.u)}">ส่งข้อความ</button>`}</div></div>`+(j.p.map(p=>card(p)).join('')||'<p class="em">ยังไม่มีโพสต์</p>');
   if(own){$('#ps').onclick=accSheet;$('#pe').onclick=()=>{const d=$('#dlg');d.className='';d.onclick=null;let f;
    d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><button class="pb" id="sv">บันทึก</button></div><label style="display:flex;gap:14px;align-items:center;cursor:pointer;margin-bottom:12px"><span id="pp">${av(j,'xl')}</span><span class="lk">เปลี่ยนรูปโปรไฟล์</span><input type="file" id="pf" accept="image/*" hidden></label><input class="fld" id="en" maxlength="30" placeholder="ชื่อ" value="${E(j.n)}"><textarea class="fld" id="eb" maxlength="160" placeholder="ไบโอ (ไม่เกิน 160 ตัวอักษร)" style="min-height:80px;resize:none">${E(j.b)}</textarea><textarea class="fld" id="el" placeholder="ลิงก์ บรรทัดละ 1 ลิงก์ เช่น https://bsky.app/profile/ชื่อคุณ" style="min-height:90px;resize:none">${E((j.lk||'').split(/\s+/).join('\n'))}</textarea></div>`;
    d.showModal();$('#cx').onclick=()=>d.close();
@@ -340,7 +358,7 @@ function prof(u,ok){T('โปรไฟล์');const own=u==cu;
 
 /* actions */
 main.onclick=async e=>{const q=s=>e.target.closest(s);let t;
- if(q('a[href]'))return;if(t=q('[data-mn]'))return menu(t.dataset.mn);if(t=q('[data-tg]'))TG&&TG(t.dataset.tg);else if(t=q('[data-rp]'))RP&&RP(t.dataset.rp,t.dataset.un);else if(t=q('[data-a]')){const id=t.dataset.id,k=t.dataset.a;if(k=='c')return go('p/'+id);if(k=='r')return sheet(id);
+ if(q('a[href]'))return;if(t=q('[data-mn]'))return menu(t.dataset.mn);if(t=q('[data-rv]'))return reveal(t.dataset.rv);if(t=q('[data-cw]'))return cwtog(t);if(t=q('[data-fl]'))return follow(t);if(q('[data-bp]'))return go('bm');if(t=q('[data-f]'))return go('f/'+t.dataset.f);if(t=q('[data-tg]'))TG&&TG(t.dataset.tg);else if(t=q('[data-rp]'))RP&&RP(t.dataset.rp,t.dataset.un);else if(t=q('[data-a]')){const id=t.dataset.id,k=t.dataset.a;if(k=='c')return go('p/'+id);if(k=='r')return sheet(id);if(k=='k')return bmk(t,id);
   const on=!t.classList.contains('on'),s=t.querySelector('span'),n=+s.textContent||0;t.classList.toggle('on',on);s.textContent=Math.max(0,n+(on?1:-1))||'';
   if(!await api('like',{id})){t.classList.toggle('on',!on);s.textContent=n||''}}
  else if(t=q('[data-z]'))zoom(t.dataset.z);
@@ -353,28 +371,31 @@ main.onclick=async e=>{const q=s=>e.target.closest(s);let t;
 const zoom=id=>{const l=$('#lb');l.querySelector('img').src=`https://lh3.googleusercontent.com/d/${id}=w2000`;l.hidden=0};
 $('#lb').onclick=()=>$('#lb').hidden=1;addEventListener('keydown',e=>e.key=='Escape'&&($('#lb').hidden=1));
 function sheet(id){const d=$('#dlg');d.className='bs';d.innerHTML=`<div class="sh"><button id="s1">${I.rt} รีโพสต์</button><button id="s2">${I.cm} อ้างอิงโพสต์</button></div>`;d.showModal();d.onclick=e=>e.target==d&&d.close();
- $('#s1').onclick=async()=>{d.close();if(await api('post',{k:'r',r:id})){toast('รีโพสต์แล้ว');C.feed=0;route()}};$('#s2').onclick=()=>{d.close();compose(id)}}
+ $('#s1').onclick=async()=>{d.close();if(await api('post',{k:'r',r:id})){toast('รีโพสต์แล้ว');C.feed=C.feedf=0;route()}};$('#s2').onclick=()=>{d.close();compose(id)}}
 function compose(ref){const d=$('#dlg'),o=ref&&PM[ref];let file;d.className='';d.onclick=null;
- d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><button class="pb" id="go">โพสต์</button></div><textarea id="tx" maxlength="300" placeholder="${ref?'เพิ่มความเห็นของคุณ':'เกิดอะไรขึ้นบ้าง?'}"></textarea>${o?`<div class="qt">${mini(o)}</div>`:''}<div class="pv" id="pv"></div><div class="cf"><label class="ib" aria-label="แนบรูปหรือวิดีโอ">${I.img}<input type="file" id="fl" accept="image/*,video/*" hidden></label><span id="ct">300</span></div></div>`;
+ d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><button class="pb" id="go">โพสต์</button></div><textarea id="tx" maxlength="300" placeholder="${ref?'เพิ่มความเห็นของคุณ':'เกิดอะไรขึ้นบ้าง?'}"></textarea>${o?`<div class="qt">${mini(o)}</div>`:''}<div class="pv" id="pv"></div><div class="opt"><label id="snl" hidden><input type="checkbox" id="sn"> เบลอภาพ/วิดีโอ</label><label><input type="checkbox" id="cwk"> ซ่อนโพสต์ด้วยคำเตือน</label></div><input class="fld" id="cwt" maxlength="40" placeholder="คำเตือน เช่น ความรุนแรง (ไม่บังคับ)" hidden><div class="cf"><label class="ib" aria-label="แนบรูปหรือวิดีโอ">${I.img}<input type="file" id="fl" accept="image/*,video/*" hidden></label><span id="ct">300</span></div></div>`;
  d.showModal();const t=$('#tx');t.focus();
  t.oninput=()=>{const n=300-t.value.length;$('#ct').textContent=n;$('#ct').className=n<20?'w':''};
- $('#fl').onchange=e=>{file=e.target.files[0];$('#pv').textContent=file?'แนบ: '+file.name:''};
+ $('#cwk').onchange=()=>{$('#cwt').hidden=!$('#cwk').checked};$('#fl').onchange=e=>{file=e.target.files[0];$('#pv').textContent=file?'แนบ: '+file.name:'';$('#snl').hidden=!file;if(!file)$('#sn').checked=0};
  $('#cx').onclick=()=>d.close();
- $('#go').onclick=async()=>{const x=t.value.trim();if(!x&&!file)return toast('เขียนอะไรสักหน่อย');d.close();
-  const tmp={id:'t'+Date.now(),u:cu,n:M().n,a:M().a||'',x,m:'',k:ref?'q':'p',ts:Date.now(),l:0,rp:0,q:0,c:0,lm:false,rm:false,o};
-  const sync=()=>{if(!location.hash.slice(1)){NQ=1;route()}},undo=()=>{if(C.feed)C.feed.p=C.feed.p.filter(p=>p!=tmp);sync()};
-  if(C.feed){C.feed.p.push(tmp);sync();scrollTo({top:0,behavior:'smooth'})}if(file)toast('กำลังโพสต์…');
+ $('#go').onclick=async()=>{const x=t.value.trim();if(!x&&!file)return toast('เขียนอะไรสักหน่อย');const sn=file&&$('#sn').checked?1:0,cw=$('#cwk').checked?($('#cwt').value.trim()||'เนื้อหาละเอียดอ่อน'):'';d.close();
+  const tmp={id:'t'+Date.now(),u:cu,n:M().n,a:M().a||'',x,m:'',cw,k:ref?'q':'p',ts:Date.now(),l:0,rp:0,q:0,c:0,lm:false,rm:false,o};
+  const sync=()=>{if(!location.hash.slice(1)){NQ=1;route()}},undo=()=>{[C.feed,C.feedf].forEach(f=>f&&(f.p=f.p.filter(p=>p!=tmp)));sync()};
+  if(C.feed||C.feedf){[C.feed,C.feedf].forEach(f=>f&&f.p.push(tmp));sync();scrollTo({top:0,behavior:'smooth'})}if(file)toast('กำลังโพสต์…');
   let m='';if(file){m=await upload(file);if(m===null)return undo()}
-  if(await api('post',{x,m,k:ref?'q':'p',r:ref||''})){TT={};sync()}else undo()}}
+  if(await api('post',{x,m,k:ref?'q':'p',r:ref||'',sn,cw})){TT={};sync()}else undo()}}
 
 /* เมนูเจ้าของโพสต์: แก้ไข (ภายใน 10 นาที) / ลบ */
 const WIN=6e5,own=o=>o.u==cu?`<button class="mn" data-mn="${o.id}" aria-label="ตัวเลือก">${I.mo}</button>`:'';
 const patch=(id,f)=>{const s=o=>{if(!o)return;o.id==id&&f(o);o.o&&s(o.o)};PM[id]&&f(PM[id]);Object.values(C).forEach(v=>Array.isArray(v&&v.p)&&v.p.forEach(s))};
 function menu(id){const o=PM[id];if(!o||o.u!=cu)return;if(/^t\d{10,}$/.test(id))return toast('กำลังโพสต์ รอสักครู่');
  const d=$('#dlg'),can=Date.now()-o.ts<WIN,cm=o.k=='c';d.className='bs';
- d.innerHTML=`<div class="sh"><button id="m1" ${can?'':'disabled'}>${I.ed} แก้ไข${can?'':'<small class="x">เกิน 10 นาทีแล้ว</small>'}</button><button id="m2" class="dg">${I.tr} ลบ${cm?'ความคิดเห็น':'โพสต์'}</button></div>`;
+ d.innerHTML=`<div class="sh"><button id="m1" ${can?'':'disabled'}>${I.ed} แก้ไข${can?'':'<small class="x">เกิน 10 นาทีแล้ว</small>'}</button>${cm?'':`<button id="m3">${I.wa} ${o.cw?'เอาคำเตือนออก':'ซ่อนโพสต์ด้วยคำเตือน'}</button>`}${!cm&&o.m?`<button id="m4">${I.eye} ${o.s?'เลิกเบลอภาพ':'เบลอภาพ'}</button>`:''}<button id="m2" class="dg">${I.tr} ลบ${cm?'ความคิดเห็น':'โพสต์'}</button></div>`;
  d.showModal();d.onclick=e=>e.target==d&&d.close();
  $('#m1').onclick=()=>{d.close();edit(id)};
+ const m3=$('#m3'),m4=$('#m4');
+ m3&&(m3.onclick=()=>{if(o.cw)return d.close(),cen(id,o.s,'');d.innerHTML=`<div class="cp"><input class="fld" id="cwt" maxlength="40" placeholder="คำเตือน เช่น ความรุนแรง (ไม่บังคับ)"><button class="pb big" id="cwo">ซ่อนโพสต์</button></div>`;$('#cwt').focus();$('#cwo').onclick=()=>{d.close();cen(id,o.s,$('#cwt').value.trim()||'เนื้อหาละเอียดอ่อน')}});
+ m4&&(m4.onclick=()=>{d.close();cen(id,o.s?0:1,o.cw||'')});
  $('#m2').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.innerHTML=I.tr+' แตะอีกครั้งเพื่อยืนยันการลบ';return}d.close();del(id)}}
 function edit(id){const o=PM[id],d=$('#dlg');d.className='';d.onclick=null;
  d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><span class="pv" id="tl"></span><button class="pb" id="go">บันทึก</button></div><textarea id="tx" maxlength="300"></textarea><div class="cf"><span class="pv">แก้ไขได้ภายใน 10 นาทีหลังโพสต์</span><span id="ct"></span></div></div>`;
@@ -382,12 +403,30 @@ function edit(id){const o=PM[id],d=$('#dlg');d.className='';d.onclick=null;
  t.value=o.x;cnt();tick();d.showModal();t.focus();t.oninput=cnt;d.onclose=()=>clearInterval(k);$('#cx').onclick=()=>d.close();
  $('#go').onclick=async()=>{const x=t.value.trim();if(!x&&!o.m)return toast('เขียนอะไรสักหน่อย');if(x==o.x)return d.close();$('#go').disabled=1;
   if(!await api('edit',{id,x}))return $('#go').disabled=0;
-  d.close();patch(id,p=>{p.x=x;p.e=1});TT={};o.k=='c'?TL&&TL.edit(id,x):route();toast('แก้ไขแล้ว')}}
+  d.close();patch(id,p=>{p.x=x;p.e=1});TT={};o.k=='c'?TL&&TL.edit(id,x):(NQ=1,route());toast('แก้ไขแล้ว')}}
 async function del(id){const o=PM[id];if(!o)return;const cm=o.k=='c',bak=Object.values(C).map(v=>[v,v&&v.p]);
  if(cm)TL&&TL.del(id);else{Object.values(C).forEach(v=>Array.isArray(v&&v.p)&&(v.p=v.p.filter(p=>p.id!=id&&!(p.k=='r'&&p.o&&p.o.id==id))));
   /^p\//.test(location.hash.slice(1))?(history.length>1?history.back():go('')):route()}
  toast('ลบแล้ว');
  if(await api('del',{id}))TT={};else{TT={};bak.forEach(([v,p])=>v&&p&&(v.p=p));cm?TL&&TL.load():route()}}
+
+/* ติดตาม + เซ็นเซอร์ภาพ/โพสต์ */
+const RV=new Set,cwx=(b,h)=>b.cw?`<div class="cw ${RV.has(b.id)?'o':''}"><div class="cwh"><span>${I.wa}${E(b.cw)}</span><button data-cw="${b.id}">${RV.has(b.id)?'ซ่อน':'แสดง'}</button></div><div class="cwb">${h}</div></div>`:h;
+function reveal(k){RV.add(k);document.querySelectorAll(`.sn[data-sk="${k}"]`).forEach(w=>{w.classList.remove('b');const i=w.querySelector('img[data-full]');if(i)i.src=i.dataset.full;const v=w.querySelector('.vb');if(v)v.outerHTML=`<iframe loading="lazy" allowfullscreen src="https://drive.google.com/file/d/${v.dataset.v}/preview"></iframe>`})}
+function cwtog(t){const w=t.closest('.cw'),o=w.classList.toggle('o');t.textContent=o?'ซ่อน':'แสดง';o?RV.add(t.dataset.cw):RV.delete(t.dataset.cw)}
+async function cen(id,s,cw){const o=PM[id],ps=o.s,pc=o.cw;RV.delete(id);patch(id,p=>{p.s=s?1:0;p.cw=cw});NQ=1;route();
+ if(await api('cen',{id,sn:s?1:0,cw}))TT={};else{patch(id,p=>{p.s=ps;p.cw=pc});NQ=1;route()}}
+async function follow(t){const u=t.dataset.fl,on=t.classList.contains('gh'),pc=C['u_'+u],
+ set=v=>{t.classList.toggle('gh',v);t.textContent=v?'กำลังติดตาม':t.dataset.bk?'ติดตามกลับ':'ติดตาม';const f=$('#fo');if(f&&t.closest('.pf'))f.textContent=Math.max(0,+f.textContent+(v?1:-1))};
+ set(!on);if(pc){pc.fm=!on;pc.fo=Math.max(0,(pc.fo||0)+(on?-1:1))}
+ if(await api('follow',{to:u})){TT={};C.feedf=0}else{set(on);if(pc){pc.fm=on;pc.fo=Math.max(0,pc.fo+(on?1:-1))}}}
+function flist(a,ok){const[u,k]=a.split('/');T(k=='out'?'กำลังติดตาม':'ผู้ติดตาม');main.innerHTML=SK;
+ api('fl',{u,k}).then(j=>{if(!j||!ok())return;main.innerHTML=`<div class="sec">@${E(u)}</div>`+(j.l.map(x=>`<div class="it row" data-u="${E(x.u)}">${av(x)}<div class="bd"><div class="hd"><b>${E(x.n)}</b><span>@${E(x.u)}</span></div><div class="tx">${E(x.b)}</div></div>${x.u==cu?'':`<button class="pb sm ${x.fm?'gh':''}" data-fl="${E(x.u)}">${x.fm?'กำลังติดตาม':'ติดตาม'}</button>`}</div>`).join('')||'<p class="em">ยังไม่มีรายการ</p>')})}
+
+/* บุ๊กมาร์ก: บันทึกโพสต์ไว้อ่านทีหลัง (ส่วนตัว) */
+async function bmk(t,id){if(/^t\d{10,}$/.test(id))return toast('กำลังโพสต์ รอสักครู่');const on=!t.classList.contains('on');t.classList.toggle('on',on);patch(id,p=>p.bm=on);TT.bms=0;toast(on?'บันทึกโพสต์แล้ว':'นำออกจากที่บันทึกไว้แล้ว');
+ if(!await api('bm',{id})){t.classList.toggle('on',!on);patch(id,p=>p.bm=!on)}}
+function bmpage(a,ok){T('ที่บันทึกไว้');swr('bms','bms',{},ok,j=>{main.innerHTML=`<div class="sec">โพสต์ที่บันทึกไว้ · เห็นเฉพาะคุณ</div>`+(j.p.map(p=>card(p)).join('')||'<p class="em">ยังไม่มีโพสต์ที่บันทึกไว้<br>แตะไอคอนบุ๊กมาร์กที่โพสต์เพื่อเก็บไว้อ่านทีหลัง</p>')},0)}
 
 /* แชต */
 async function msg(a,ok){T('ข้อความ');
