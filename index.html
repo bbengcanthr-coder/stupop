@@ -221,9 +221,19 @@ if(!A[cu]&&localStorage.me){const o=JSON.parse(localStorage.me);A[o.u]=o;cu=o.u}
 let RP,TG,NQ,TL,JT={};const rst=()=>{C={};TT={}},stale=()=>{TT={}},M=()=>A[cu],save=()=>{localStorage.accs=JSON.stringify(A);localStorage.cu=cu||''};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2800)};
 const api=async(a,d={},quiet)=>{if(API.includes('วาง_')){toast('ยังไม่ได้ตั้งค่า API');return null}
- try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({...d,a,t:M()&&M().t})})).json();
+ try{const ac=new AbortController,tm=setTimeout(()=>ac.abort(),a=='up'?9e4:3e4);let j;try{j=await(await fetch(API,{method:'POST',body:JSON.stringify({...d,a,t:M()&&M().t}),signal:ac.signal})).json()}finally{clearTimeout(tm)}
  if(j.e){if(j.e=='auth')return drop();if(!quiet)toast(j.e);return null}return j}catch(x){if(!quiet)toast('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง');return null}};
-const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const sha256=s=>{const b=new TextEncoder().encode(s),l=b.length,N=l+72>>6<<4,W=new Uint32Array(N),K=[],H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],r=(x,n)=>x>>>n|x<<32-n;
+ b.forEach((x,i)=>W[i>>2]|=x<<24-8*(i&3));W[l>>2]|=128<<24-8*(l&3);W[N-1]=l*8;
+ for(let c=2,n=0;n<64;c++){let p=1;for(let d=2;d*d<=c;d++)if(c%d==0){p=0;break}if(p)K[n++]=Math.cbrt(c)*4294967296|0}
+ for(let o=0;o<N;o+=16){const X=Array.from(W.subarray(o,o+16));
+  for(let i=16;i<64;i++){const a=X[i-15],c=X[i-2];X[i]=X[i-16]+(r(a,7)^r(a,18)^a>>>3)+X[i-7]+(r(c,17)^r(c,19)^c>>>10)|0}
+  let[a,b,c,d,e,f,g,h]=H;
+  for(let i=0;i<64;i++){const t1=h+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+X[i]|0,t2=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;h=g;g=f;f=e;e=d+t1|0;d=c;c=b;b=a;a=t1+t2|0}
+  [a,b,c,d,e,f,g,h].forEach((v,i)=>H[i]=H[i]+v|0)}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')};
+/* เว็บที่ไม่ใช่ HTTPS ไม่มี crypto.subtle → ใช้ตัวสำรอง ผลลัพธ์ตรงกันทุกประการ บัญชีเดิมล็อกอินได้ปกติ */
+const sha=async s=>{try{if(window.crypto&&crypto.subtle)return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){}return sha256(s)};
 const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'ตอนนี้':s<3600?~~(s/60)+' น.':s<864e2?~~(s/3600)+' ชม.':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
 const med=m=>!m?'':m[0]=='i'?`<img loading="lazy" decoding="async" alt="" data-z="${m.slice(2)}" src="https://lh3.googleusercontent.com/d/${m.slice(2)}=w640">`:`<iframe loading="lazy" allowfullscreen src="https://drive.google.com/file/d/${m.slice(2)}/preview"></iframe>`;
 const b64=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
@@ -238,7 +248,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{reg=+b.datas
 let reg=0;
 $('#af').onsubmit=async e=>{e.preventDefault();const u=$('#u').value.trim().toLowerCase(),n=$('#n').value.trim(),p=$('#p').value;
  if(!u||!p||(reg&&!n))return toast('กรอกข้อมูลให้ครบ');if(reg&&p.length<6)return toast('รหัสผ่านอย่างน้อย 6 ตัว');
- $('#ab').disabled=1;const j=await api(reg?'reg':'login',{u,n,p:await sha(p+':'+u)});$('#ab').disabled=0;
+ $('#ab').disabled=1;let j=null;try{j=await api(reg?'reg':'login',{u,n,p:await sha(p+':'+u)})}catch(x){toast('เกิดข้อผิดพลาด ลองใหม่อีกครั้ง')}$('#ab').disabled=0;
  if(j){A[j.u]={u:j.u,n:j.n,t:j.t,b:j.b||'',a:j.a||'',lk:j.lk||''};cu=j.u;save();adding=0;rst();e.target.reset();location.hash='';boot()}};
 $('#ac').onclick=()=>{adding=0;boot()};
 function drop(){delete A[cu];cu=Object.keys(A)[0];save();rst();boot();return null}
