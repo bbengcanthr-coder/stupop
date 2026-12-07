@@ -10,6 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap">
 <style>
@@ -133,6 +136,44 @@ dialog.bs{margin:auto auto calc(10px + env(safe-area-inset-bottom))}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2a2930;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v3 glass */
+:root{--gr:linear-gradient(135deg,#ff7aa8,#e8457c 55%,#c92f78);--gb:#ffffffb8;--gs:0 8px 28px #e8457c1f;--gl:#ffffff80}
+@media(prefers-color-scheme:dark){:root{--gb:#ffffff22;--gs:0 8px 28px #0006;--gl:#2a1622b3}}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70vmax 55vmax at 0 -8%,#ffbcd6,transparent 62%),radial-gradient(60vmax 50vmax at 105% 25%,#ffd8c4,transparent 60%),radial-gradient(70vmax 60vmax at 15% 108%,#e8c8ff,transparent 62%),#fdf2f7}
+@media(prefers-color-scheme:dark){body::before{background:radial-gradient(70vmax 55vmax at 0 -8%,#5a1636,transparent 62%),radial-gradient(60vmax 50vmax at 105% 30%,#3d1d4f,transparent 60%),radial-gradient(70vmax 60vmax at 15% 108%,#5a2a1d,transparent 62%),#0d070b}}
+.post,.it,.nt,.top,.pf{background:linear-gradient(135deg,#ffffffb3,#ffe3efa6);border:1px solid var(--gb);box-shadow:var(--gs)}
+.post{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.post.cm{background:none;border:0;border-bottom:1px solid var(--l);box-shadow:none}
+.post.cm.sub{padding-left:10px;border-left:2px solid #e8457c40}
+.nt.nw{background:linear-gradient(135deg,#ffd0e3d9,#ffb3d0b3)}
+.post[data-t]:active,.it:active,.nt:active{background:var(--ps)}
+dialog{background:linear-gradient(135deg,#ffffffcc,#ffd0e4b3 58%,#ecd0ffa6);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid #ffffffb3;box-shadow:0 24px 70px #e8457c40}
+dialog::backdrop{background:#4a123055;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+textarea:focus-visible,input:focus-visible{outline:0}
+.ch{margin-bottom:10px}
+.cp textarea{background:#ffffff59;border:1px solid #ffffff99;border-radius:16px;padding:12px 14px;min-height:130px;transition:.2s}
+.cp textarea:focus,.fld:focus{border-color:var(--p);box-shadow:0 0 0 4px #e8457c26}
+.fld{background:#ffffff66;border-color:#ffffffa6}
+.cf{border-top:1px solid #ffffff80;margin-top:10px}
+.pb,#fab{background:var(--gr)}
+.pb{box-shadow:0 4px 14px #e8457c55}
+nav{box-shadow:0 10px 34px #e8457c2e,inset 0 1px 0 #ffffffb3,0 0 0 1px var(--gb)}
+nav .on{background:#e8457c1f}
+.seg{background:#ffffff73;border:1px solid var(--gb)}
+.sr input,.cb input[type=text]{background:#ffffff80;border:1px solid var(--gb)}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-height:none}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lks a{padding:5px 12px;border-radius:99px;background:#ffffff80;border:1px solid var(--gb);color:var(--p);font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg{color:var(--p);font-size:13px;padding:2px 0 8px 62px;display:block}
+.rp{margin-left:40px}
+.cm .acts{justify-content:flex-start;gap:14px}
+#rx{padding:0 6px}
+@media(prefers-color-scheme:dark){
+.post,.it,.nt,.top,.pf{background:linear-gradient(135deg,#ffffff14,#e8457c1c)}
+.nt.nw{background:linear-gradient(135deg,#e8457c40,#e8457c22)}
+dialog{background:linear-gradient(135deg,#3a1c2cd9,#2a1a3ed1);border-color:#ffffff26}
+.seg,.sr input,.cb input[type=text],.fld,.cp textarea,.lks a{background:#ffffff1a}}
 </style>
 </head>
 <body>
@@ -164,7 +205,7 @@ dialog.bs{margin:auto auto calc(10px + env(safe-area-inset-bottom))}
 <div id="toast"></div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbw0r8o6XLuO2aC-8FjibIXa9Zc1g7Cx_Ek_DRhwtIaCuSwRKomaC5ZmNRNqXA6R1vGNVg/exec';
+const API='https://script.google.com/macros/s/AKfycbxA37o3ZNmYtYnYk5sFsBex77u0w1dXzInLQxXXfaOsEe7irpPgiLbjGvnIGSKE45Ha/exec';
 const $=q=>document.querySelector(q),main=$('#main');
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
@@ -173,22 +214,22 @@ msg:ic('<path d="M3 5h18v12H8l-5 4z"/>'),me:ic('<circle cx="12" cy="8" r="4"/><p
 heart:ic('<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>'),rt:ic('<path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/>'),
 cm:ic('<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>'),img:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L5 20"/>'),
 send:ic('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>')};
-let A=JSON.parse(localStorage.accs||'{}'),cu=localStorage.cu,adding=0,C={},PM={},R=0,timer,unread=0;
+let A=JSON.parse(localStorage.accs||'{}'),cu=localStorage.cu,adding=0,C={},TT={},PM={},R=0,timer,unread=0;
 if(!A[cu]&&localStorage.me){const o=JSON.parse(localStorage.me);A[o.u]=o;cu=o.u}
-const M=()=>A[cu],save=()=>{localStorage.accs=JSON.stringify(A);localStorage.cu=cu||''};
+let RP,TG,NQ;const rst=()=>{rst();TT={}},stale=()=>{TT={}},M=()=>A[cu],save=()=>{localStorage.accs=JSON.stringify(A);localStorage.cu=cu||''};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2800)};
 const api=async(a,d={},quiet)=>{if(API.includes('วาง_')){toast('ยังไม่ได้ตั้งค่า API');return null}
  try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({a,t:M()&&M().t,...d})})).json();
  if(j.e){if(j.e=='auth')return drop();if(!quiet)toast(j.e);return null}return j}catch(x){if(!quiet)toast('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง');return null}};
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'ตอนนี้':s<3600?~~(s/60)+' น.':s<864e2?~~(s/3600)+' ชม.':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
-const med=m=>!m?'':m[0]=='i'?`<img loading="lazy" alt="" data-z="${m.slice(2)}" src="https://lh3.googleusercontent.com/d/${m.slice(2)}=w900">`:`<iframe loading="lazy" allowfullscreen src="https://drive.google.com/file/d/${m.slice(2)}/preview"></iframe>`;
+const med=m=>!m?'':m[0]=='i'?`<img loading="lazy" decoding="async" alt="" data-z="${m.slice(2)}" src="https://lh3.googleusercontent.com/d/${m.slice(2)}=w640">`:`<iframe loading="lazy" allowfullscreen src="https://drive.google.com/file/d/${m.slice(2)}/preview"></iframe>`;
 const b64=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
-const shrink=f=>new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82).split(',')[1])};i.src=URL.createObjectURL(f)});
-const upload=async f=>{const v=f.type[0]=='v';if(v&&f.size>15e6){toast('วิดีโอต้องไม่เกิน 15 MB');return null}
- const j=await api('up',{d:v?await b64(f):await shrink(f),ty:v?f.type:'image/jpeg'});return j&&(v?'v:':'i:')+j.id};
-const av=(o,c='')=>`<a class="av ${c}" data-u="${E(o.u)}" style="--h:${[...o.u].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%360}">${E((o.n||'?')[0])}</a>`;
-const tx=s=>E(s).replace(/@([a-z0-9_]{3,20})/g,'<a class="lk" data-u="$1">@$1</a>').replace(/#([\wก-๙]+)/g,'<a class="lk" data-s="#$1">#$1</a>');
+const shrink=(f,mx=1280)=>new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82).split(',')[1])};i.src=URL.createObjectURL(f)});
+const upload=async(f,mx)=>{const v=f.type[0]=='v';if(v&&f.size>15e6){toast('วิดีโอต้องไม่เกิน 15 MB');return null}
+ const j=await api('up',{d:v?await b64(f):await shrink(f,mx),ty:v?f.type:'image/jpeg'});return j&&(v?'v:':'i:')+j.id};
+const av=(o,c='')=>`<a class="av ${c}" data-u="${E(o.u)}" style="--h:${[...o.u].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%360}">${o.a?`<img alt="" decoding="async" src="https://lh3.googleusercontent.com/d/${E(o.a.slice(2))}=w${c=='xl'?240:120}-h${c=='xl'?240:120}-c">`:E((o.n||'?')[0])}</a>`;
+const tx=s=>E(s).replace(/(https?:\/\/[^\s<]+)|@([a-z0-9_]{3,20})|#([\wก-๙]+)/g,(m,u,a,h)=>u?`<a class="lk" href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u.replace(/^https?:\/\/(www\.)?/,'').slice(0,32)}</a>`:a?`<a class="lk" data-u="${a}">@${a}</a>`:`<a class="lk" data-s="#${h}">#${h}</a>`);
 
 /* auth + หลายบัญชี */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{reg=+b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#n').hidden=!reg;$('#ab').textContent=reg?'สมัครสมาชิก':'เข้าสู่ระบบ';$('#p').autocomplete=reg?'new-password':'current-password'});
@@ -196,14 +237,14 @@ let reg=0;
 $('#af').onsubmit=async e=>{e.preventDefault();const u=$('#u').value.trim().toLowerCase(),n=$('#n').value.trim(),p=$('#p').value;
  if(!u||!p||(reg&&!n))return toast('กรอกข้อมูลให้ครบ');if(reg&&p.length<6)return toast('รหัสผ่านอย่างน้อย 6 ตัว');
  $('#ab').disabled=1;const j=await api(reg?'reg':'login',{u,n,p:await sha(p+':'+u)});$('#ab').disabled=0;
- if(j){A[j.u]={u:j.u,n:j.n,t:j.t,b:j.b||''};cu=j.u;save();adding=0;C={};e.target.reset();location.hash='';boot()}};
+ if(j){A[j.u]={u:j.u,n:j.n,t:j.t,b:j.b||'',a:j.a||'',lk:j.lk||''};cu=j.u;save();adding=0;rst();e.target.reset();location.hash='';boot()}};
 $('#ac').onclick=()=>{adding=0;boot()};
-function drop(){delete A[cu];cu=Object.keys(A)[0];save();C={};boot();return null}
+function drop(){delete A[cu];cu=Object.keys(A)[0];save();rst();boot();return null}
 function boot(){const a=!!M()&&!adding;$('#auth').hidden=a;$('#app').hidden=!a;$('#ac').hidden=!(adding&&M());clearInterval(boot.k);
- if(!a)return;$('#ha').innerHTML=av(M(),'s');$('#ha').onclick=accSheet;poll();boot.k=setInterval(()=>document.hidden||poll(),45e3);route()}
+ if(!a)return;$('#ha').innerHTML=av(M(),'s');$('#ha').onclick=accSheet;poll();boot.k=setInterval(()=>document.hidden||poll(),6e4);route()}
 function accSheet(){const d=$('#dlg');d.className='bs';
  d.innerHTML=`<div class="sh">${Object.values(A).map(a=>`<button data-sw="${E(a.u)}">${av(a,'s')}<span>${E(a.n)}<br><small class="x">@${E(a.u)}</small></span>${a.u==cu?'<span class="ck">✓</span>':''}</button>`).join('')}<button id="sa">${I.plus} เพิ่มบัญชี</button><button id="so" class="x">ออกจากระบบบัญชีนี้</button></div>`;
- d.showModal();d.onclick=e=>{const s=e.target.closest('[data-sw]');if(s){cu=s.dataset.sw;save();C={};d.close();location.hash='';boot()}
+ d.showModal();d.onclick=e=>{const s=e.target.closest('[data-sw]');if(s){cu=s.dataset.sw;save();rst();d.close();location.hash='';boot()}
   else if(e.target.closest('#sa')){d.close();adding=1;boot()}else if(e.target.closest('#so')){d.close();drop()}else if(e.target==d)d.close()}}
 
 /* การแจ้งเตือน */
@@ -216,14 +257,20 @@ $('#nv').innerHTML=[['','home'],['search','sr'],['notif','bell'],['msg','msg'],[
 $('#fab').innerHTML=I.plus;$('#fab').onclick=()=>compose();
 $('#nv').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v=='me'?'u/'+cu:b.dataset.v)};
 $('#back').onclick=()=>history.length>1?history.back():go('');
-const go=h=>location.hash.slice(1)==h?route():location.hash=h;
+const go=h=>location.hash.slice(1)==h?(TT={},route()):location.hash=h;
 addEventListener('hashchange',route);
 const T=t=>$('#ttl').textContent=t,SK='<div class="sk"></div>'.repeat(4);
-const swr=async(k,act,d,ok,draw)=>{if(C[k])draw(C[k]);else main.innerHTML=SK;const j=await api(act,d);if(j&&ok()){C[k]=j;draw(j)}};
+const LS=()=>{try{return JSON.parse(localStorage['c_'+cu]||'{}')}catch(e){return{}}};
+const swr=async(k,act,d,ok,draw,ttl=15e3)=>{if(!C[k]){const s=LS()[k];if(s)C[k]=s}
+ const had=!!C[k];if(had)draw(C[k]);else main.innerHTML=SK;
+ if(had&&Date.now()-(TT[k]||0)<ttl)return;
+ const j=await api(act,d,had);if(!j||!ok())return;TT[k]=Date.now();
+ if(had&&JSON.stringify(j)==JSON.stringify(C[k]))return;C[k]=j;draw(j);
+ if(k=='feed'||k=='notif')try{const l=LS();l[k]=j;localStorage['c_'+cu]=JSON.stringify(l)}catch(e){}};
 function route(){if(!M()||adding)return;const h=location.hash.slice(1),i=h.indexOf('/'),v=i<0?h:h.slice(0,i),a=i<0?'':decodeURIComponent(h.slice(i+1));
  clearInterval(timer);const r=++R,ok=()=>r==R,nest=v=='p'||v=='chat'||(v=='u'&&a!=cu);document.body.classList.toggle('nest',nest);$('#back').hidden=!nest;
  document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.v==(v=='u'&&a==cu?'me':v)));
- scrollTo(0,0);main.classList.remove('in');void main.offsetWidth;main.classList.add('in');({'':home,search,notif,msg,chat,p:thread,u:prof}[v]||home)(a,ok);if(v=='notif')badge()}
+ if(!NQ){scrollTo(0,0);main.classList.remove('in');void main.offsetWidth;main.classList.add('in')}NQ=0;({'':home,search,notif,msg,chat,p:thread,u:prof}[v]||home)(a,ok);if(v=='notif')badge()}
 
 /* feed */
 const rank=l=>{const s=l.map(p=>{const b=p.o||p,age=(Date.now()-p.ts)/36e5,e=(b.l||0)*2+(b.rp||0)*3+(b.q||0)*3+(b.c||0)*2;
@@ -233,19 +280,26 @@ const acts=b=>`<div class="acts"><button data-a="c" data-id="${b.id}" aria-label
 const mini=o=>`<div class="hd"><b>${E(o.n)}</b><span>@${E(o.u)} · ${ago(o.ts)}</span></div><div class="tx">${tx(o.x)}</div>${med(o.m)}`;
 function card(p,big){const rp=p.k=='r',b=rp?p.o:p;if(!b)return'';PM[b.id]=b;
  return `<article class="post ${big?"fx":""}" ${big?'':`data-t="${b.id}"`}>${rp?`<div class="rt">${I.rt}${E(p.n)} รีโพสต์</div>`:''}<div class="row">${av(b)}<div class="bd"><div class="hd"><b>${E(b.n)}</b><span>@${E(b.u)} · ${ago(b.ts)}</span></div><div class="tx">${tx(b.x)}</div>${med(b.m)}${b.k=='q'&&b.o?`<div class="qt" data-t="${b.o.id}">${mini(b.o)}</div>`:''}${acts(b)}</div></div></article>`}
-const cmt=c=>{PM[c.id]=c;return `<article class="post cm"><div class="row">${av(c,'s')}<div class="bd"><div class="hd"><b>${E(c.n)}</b><span>@${E(c.u)} · ${ago(c.ts)}</span></div><div class="tx">${tx(c.x)}</div>${med(c.m)}<div class="acts"><button class="l ${c.lm?'on':''}" data-a="l" data-id="${c.id}" aria-label="ถูกใจ">${I.heart}<span>${c.l||''}</span></button></div></div></div></article>`};
+const cmt=(c,s)=>{PM[c.id]=c;return `<article class="post cm ${s?'sub':''}"><div class="row">${av(c,'s')}<div class="bd"><div class="hd"><b>${E(c.n)}</b><span>@${E(c.u)} · ${ago(c.ts)}</span></div><div class="tx">${tx(c.x)}</div>${med(c.m)}<div class="acts"><button class="l ${c.lm?'on':''}" data-a="l" data-id="${c.id}" aria-label="ถูกใจ">${I.heart}<span>${c.l||''}</span></button><button data-rp="${c.id}" data-un="${E(c.u)}" aria-label="ตอบกลับ">${I.cm}<span>ตอบกลับ</span></button></div></div></div></article>`};
 const dedupe=l=>{const s=new Set;return l.filter(p=>{const k=p.k=='r'&&p.o?p.o.id:p.id;return s.has(k)?0:s.add(k)})};
 function home(a,ok){T('หน้าแรก');const m=localStorage.fm||'r';
- swr('feed','feed',{},ok,j=>{const l=dedupe(m=='r'?rank(j.p):[...j.p].sort((a,b)=>b.ts-a.ts));
+ swr('feed','feed',{},ok,j=>{const f0=p=>p.u==cu&&p.ts>Date.now()-6e4,l=dedupe(m=='r'?rank(j.p):[...j.p].sort((a,b)=>b.ts-a.ts)).sort((a,b)=>f0(b)-f0(a));
  main.innerHTML=`<div class="seg"><button data-m="r" class="${m=='r'?'on':''}">สำหรับคุณ</button><button data-m="n" class="${m=='n'?'on':''}">ล่าสุด</button></div><div class="top" data-c>${av(M(),'s')}<span>เกิดอะไรขึ้นบ้าง?</span></div>`+(l.map(p=>card(p)).join('')||'<p class="em">ยังไม่มีโพสต์ เป็นคนแรกเลย</p>')})}
 
-/* คอมเมนต์: หน้าเธรดแยก ฟีดไม่รก */
-function thread(id,ok){T('โพสต์');let n=-1;
- main.innerHTML=`<div id="tb">${SK}</div><form class="cb glass" id="cf"><input type="text" id="ci" placeholder="ตอบกลับ…" autocomplete="off" maxlength="300"><button class="sb" aria-label="ส่ง">${I.send}</button></form>`;
- const load=async()=>{const j=await api('thread',{id});if(!j||!ok())return;PM[j.p.id]=j.p;
-  $('#tb').innerHTML=card(j.p.k=='r'?{...j.p,k:'p'}:j.p,1)+`<div class="sec">${j.c.length?'ความคิดเห็น '+j.c.length:'ยังไม่มีความคิดเห็น'}</div>`+j.c.map(cmt).join('');
-  if(n>=0&&j.c.length>n)scrollTo({top:1e5,behavior:'smooth'});n=j.c.length};
- load();$('#cf').onsubmit=async e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;$('#ci').value='';if(await api('post',{k:'c',r:id,x})){C.feed=0;load()}}}
+/* คอมเมนต์: หน้าเธรดแยก ฟีดไม่รก + ตอบกลับคอมเมนต์ */
+function thread(id,ok){T('โพสต์');let cs=[],tgt='',op=new Set;
+ main.innerHTML=`<div id="tb">${PM[id]?card(PM[id],1):SK}</div><div id="tc"></div><form class="cb glass" id="cf"><button type="button" class="x" id="rx" hidden aria-label="ยกเลิกการตอบกลับ">✕</button><input type="text" id="ci" placeholder="ตอบกลับ…" autocomplete="off" maxlength="300"><button class="sb" aria-label="ส่ง">${I.send}</button></form>`;
+ const has=c=>cs.some(y=>y.id==c.w),top=c=>{const m=cs.find(y=>y.id==c.w);return m?top(m):c};
+ const draw=()=>{const rp={};cs.forEach(c=>{if(has(c)){const t=top(c);(rp[t.id]=rp[t.id]||[]).push(c)}});
+  $('#tc').innerHTML=`<div class="sec">${cs.length?'ความคิดเห็น '+cs.length:'ยังไม่มีความคิดเห็น'}</div>`+cs.filter(c=>!has(c)).map(c=>{const r=rp[c.id],o=op.has(c.id);return cmt(c)+(r?`<button class="tg" data-tg="${c.id}">${o?'ซ่อนการตอบกลับ':'ดูการตอบกลับ '+r.length+' รายการ'}</button><div class="rp" ${o?'':'hidden'}>${r.map(x=>cmt(x,1)).join('')}</div>`:'')}).join('')};
+ const load=async()=>{const j=await api('thread',{id});if(!j||!ok())return;PM[j.p.id]=j.p;$('#tb').innerHTML=card(j.p.k=='r'?{...j.p,k:'p'}:j.p,1);cs=j.c;draw()};
+ load();
+ RP=(c,u)=>{tgt=c;const i=$('#ci');i.placeholder='ตอบกลับ @'+u;i.value='@'+u+' ';$('#rx').hidden=0;i.focus()};
+ TG=c=>{op.has(c)?op.delete(c):op.add(c);draw()};
+ $('#rx').onclick=()=>{tgt='';$('#ci').placeholder='ตอบกลับ…';$('#ci').value='';$('#rx').hidden=1};
+ $('#cf').onsubmit=async e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;const w=tgt,tmp={id:'t'+Date.now(),u:cu,n:M().n,a:M().a||'',x,m:'',k:'c',w,ts:Date.now(),l:0,lm:false};
+  cs.push(tmp);if(w)op.add(top(tmp).id);$('#rx').onclick();draw();scrollTo({top:1e5,behavior:'smooth'});
+  if(await api('post',{k:'c',r:id,x,w})){stale();load()}else{cs=cs.filter(c=>c!=tmp);draw()}}}
 
 /* ค้นหา */
 function search(q,ok){T('ค้นหา');let k;
@@ -255,21 +309,26 @@ function search(q,ok){T('ค้นหา');let k;
  $('#si').oninput=()=>{clearTimeout(k);k=setTimeout(go2,350)};$('#sf').onsubmit=e=>{e.preventDefault();go2()};if(q)go2();else $('#si').focus()}
 
 /* แจ้งเตือน */
-function notif(a,ok){T('การแจ้งเตือน');const s=+localStorage[seenK()]||0,W={l:['ถูกใจโพสต์ของคุณ','heart',''],r:['รีโพสต์โพสต์ของคุณ','rt','r'],q:['อ้างอิงโพสต์ของคุณ','rt','r'],c:['ตอบกลับโพสต์ของคุณ','cm','c']};
+function notif(a,ok){T('การแจ้งเตือน');const s=+localStorage[seenK()]||0,W={l:['ถูกใจโพสต์ของคุณ','heart',''],r:['รีโพสต์โพสต์ของคุณ','rt','r'],q:['อ้างอิงโพสต์ของคุณ','rt','r'],c:['ตอบกลับโพสต์ของคุณ','cm','c'],w:['ตอบกลับคอมเมนต์ของคุณ','cm','c']};
  swr('notif','notif',{},ok,j=>{main.innerHTML=j.n.map(x=>`<div class="nt ${x.ts>s?'nw':''}" data-t="${x.id}"><div class="ni ${W[x.k][2]}">${I[W[x.k][1]]}</div><div class="bd"><b>${E(x.n)}</b> ${W[x.k][0]}<div class="tx">${E(x.x)}</div><small class="x">${ago(x.ts)}</small></div></div>`).join('')||'<p class="em">ยังไม่มีการแจ้งเตือน</p>';
   if(j.n[0]){localStorage[seenK()]=j.n[0].ts;unread=0;badge()}})}
 
-/* โปรไฟล์ + ไบโอ */
+/* โปรไฟล์ + ไบโอ + รูป + ลิงก์ */
+const lks=s=>s?`<div class="lks">${String(s).split(/\s+/).filter(u=>/^https?:\/\//.test(u)).map(u=>`<a href="${E(u)}" target="_blank" rel="noopener noreferrer nofollow">${E(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').slice(0,34))}</a>`).join('')}</div>`:'';
 function prof(u,ok){T('โปรไฟล์');const own=u==cu;
- swr('u_'+u,'prof',{u},ok,j=>{if(own){M().n=j.n;M().b=j.b;save()}
-  main.innerHTML=`<div class="pf"><div class="row">${av(j,'xl')}<div class="bd"><b>${E(j.n)}</b><br><span class="x">@${E(j.u)}</span></div></div>${j.b?`<div class="bio">${tx(j.b)}</div>`:own?'<div class="bio x">ยังไม่มีไบโอ</div>':''}<small>เข้าร่วมเมื่อ ${new Date(+j.ts).toLocaleDateString('th-TH',{month:'long',year:'numeric'})} · ${j.p.length} โพสต์</small>
+ swr('u_'+u,'prof',{u},ok,j=>{if(own){Object.assign(M(),{n:j.n,b:j.b,a:j.a,lk:j.lk});save();$('#ha').innerHTML=av(M(),'s')}
+  main.innerHTML=`<div class="pf"><div class="row">${av(j,'xl')}<div class="bd"><b>${E(j.n)}</b><br><span class="x">@${E(j.u)}</span></div></div>${j.b?`<div class="bio">${tx(j.b)}</div>`:own?'<div class="bio x">ยังไม่มีไบโอ</div>':''}${lks(j.lk)}<div style="margin-top:10px"><small>เข้าร่วมเมื่อ ${new Date(+j.ts).toLocaleDateString('th-TH',{month:'long',year:'numeric'})} · ${j.p.length} โพสต์</small></div>
   <div class="pa">${own?'<button class="pb" id="pe">แก้ไขโปรไฟล์</button><button id="ps">สลับบัญชี</button>':`<button class="pb" data-go="${E(j.u)}">ส่งข้อความ</button>`}</div></div>`+(j.p.map(p=>card(p)).join('')||'<p class="em">ยังไม่มีโพสต์</p>');
-  if(own){$('#ps').onclick=accSheet;$('#pe').onclick=()=>{const d=$('#dlg');d.className='';d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><button class="pb" id="sv">บันทึก</button></div><input class="fld" id="en" maxlength="30" placeholder="ชื่อ" value="${E(j.n)}" style="margin-top:12px"><textarea class="fld" id="eb" maxlength="160" placeholder="ไบโอ (ไม่เกิน 160 ตัวอักษร)" style="min-height:90px;resize:none">${E(j.b)}</textarea></div>`;d.showModal();
-   $('#cx').onclick=()=>d.close();$('#sv').onclick=async()=>{const r=await api('upd',{n:$('#en').value,b:$('#eb').value});if(r){d.close();C={};$('#ha').innerHTML=av(M(),'s');route()}}}}})}
+  if(own){$('#ps').onclick=accSheet;$('#pe').onclick=()=>{const d=$('#dlg');d.className='';d.onclick=null;let f;
+   d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><button class="pb" id="sv">บันทึก</button></div><label style="display:flex;gap:14px;align-items:center;cursor:pointer;margin-bottom:12px"><span id="pp">${av(j,'xl')}</span><span class="lk">เปลี่ยนรูปโปรไฟล์</span><input type="file" id="pf" accept="image/*" hidden></label><input class="fld" id="en" maxlength="30" placeholder="ชื่อ" value="${E(j.n)}"><textarea class="fld" id="eb" maxlength="160" placeholder="ไบโอ (ไม่เกิน 160 ตัวอักษร)" style="min-height:80px;resize:none">${E(j.b)}</textarea><textarea class="fld" id="el" placeholder="ลิงก์ บรรทัดละ 1 ลิงก์ เช่น https://bsky.app/profile/ชื่อคุณ" style="min-height:90px;resize:none">${E((j.lk||'').split(/\s+/).join('\n'))}</textarea></div>`;
+   d.showModal();$('#cx').onclick=()=>d.close();
+   $('#pf').onchange=e=>{f=e.target.files[0];if(f)$('#pp').innerHTML=`<a class="av xl"><img alt="" src="${URL.createObjectURL(f)}"></a>`};
+   $('#sv').onclick=async()=>{$('#sv').disabled=1;let a;if(f){toast('กำลังอัปโหลดรูป…');a=await upload(f,320);if(a===null){$('#sv').disabled=0;return}}
+    const r=await api('upd',{n:$('#en').value,b:$('#eb').value,lk:$('#el').value,a});if(r){d.close();rst();route()}else $('#sv').disabled=0}}}})}
 
 /* actions */
 main.onclick=async e=>{const q=s=>e.target.closest(s);let t;
- if(t=q('[data-a]')){const id=t.dataset.id,k=t.dataset.a;if(k=='c')return go('p/'+id);if(k=='r')return sheet(id);
+ if(q('a[href]'))return;if(t=q('[data-tg]'))TG&&TG(t.dataset.tg);else if(t=q('[data-rp]'))RP&&RP(t.dataset.rp,t.dataset.un);else if(t=q('[data-a]')){const id=t.dataset.id,k=t.dataset.a;if(k=='c')return go('p/'+id);if(k=='r')return sheet(id);
   const on=!t.classList.contains('on'),s=t.querySelector('span'),n=+s.textContent||0;t.classList.toggle('on',on);s.textContent=Math.max(0,n+(on?1:-1))||'';
   if(!await api('like',{id})){t.classList.toggle('on',!on);s.textContent=n||''}}
  else if(t=q('[data-z]'))zoom(t.dataset.z);
@@ -289,9 +348,12 @@ function compose(ref){const d=$('#dlg'),o=ref&&PM[ref];let file;d.className='';d
  t.oninput=()=>{const n=300-t.value.length;$('#ct').textContent=n;$('#ct').className=n<20?'w':''};
  $('#fl').onchange=e=>{file=e.target.files[0];$('#pv').textContent=file?'แนบ: '+file.name:''};
  $('#cx').onclick=()=>d.close();
- $('#go').onclick=async()=>{const x=t.value.trim();if(!x&&!file)return toast('เขียนอะไรสักหน่อย');$('#go').disabled=1;
-  let m='';if(file){m=await upload(file);if(m===null){$('#go').disabled=0;return}}
-  if(await api('post',{x,m,k:ref?'q':'p',r:ref||''})){d.close();C={};route()}else $('#go').disabled=0}}
+ $('#go').onclick=async()=>{const x=t.value.trim();if(!x&&!file)return toast('เขียนอะไรสักหน่อย');d.close();
+  const tmp={id:'t'+Date.now(),u:cu,n:M().n,a:M().a||'',x,m:'',k:ref?'q':'p',ts:Date.now(),l:0,rp:0,q:0,c:0,lm:false,rm:false,o};
+  const sync=()=>{if(!location.hash.slice(1)){NQ=1;route()}},undo=()=>{if(C.feed)C.feed.p=C.feed.p.filter(p=>p!=tmp);sync()};
+  if(C.feed){C.feed.p.push(tmp);sync();scrollTo({top:0,behavior:'smooth'})}if(file)toast('กำลังโพสต์…');
+  let m='';if(file){m=await upload(file);if(m===null)return undo()}
+  if(await api('post',{x,m,k:ref?'q':'p',r:ref||''})){TT={};sync()}else undo()}}
 
 /* แชต */
 async function msg(a,ok){T('ข้อความ');
@@ -308,6 +370,7 @@ function chat(peer,ok){T('@'+peer);let n=-1;
  $('#cl').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('กำลังอัปโหลด…');const m=await upload(f);if(m&&await api('send',{to:peer,x:'',m}))load()};
  $('#cf').onsubmit=async e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;$('#ci').value='';if(await api('send',{to:peer,x}))load()}}
 
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M()&&!adding){poll();const h=location.hash.slice(1);if(!h||h=='notif')route()}});
 boot();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
