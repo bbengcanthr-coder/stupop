@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>stupop</title>
-<meta name="theme-color" content="#e8457c">
+<meta name="theme-color" content="#27407a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,13 +14,13 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
 <style>
 :root{--p:#e8457c;--pd:#cf3669;--ps:#fde9f0;--g:#6e6e78;--l:#e5e5ea;--b:#f2f2f7;--c:#fff;--t:#1c1b20;--gl:#ffffffcc;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--ps:#3b1a29;--g:#9a9aa3;--l:#2c2c2e;--b:#000;--c:#1c1c1e;--t:#f2f2f7;--gl:#1c1c1ecc}}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{font:15px/1.55 Prompt,system-ui,sans-serif;color:var(--t);background:var(--b);-webkit-tap-highlight-color:transparent}
+body{font:15px/1.55 'IBM Plex Sans Thai',system-ui,sans-serif;color:var(--t);background:var(--b);-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit;border:0;background:none;outline:0}
 button,[data-t],[data-u],[data-z],[data-go]{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -52,7 +52,7 @@ header b{font-size:20px;font-weight:600;flex:1;letter-spacing:-.3px}
 nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,420px);display:flex;border-radius:99px;box-shadow:0 8px 30px #0002,0 0 0 1px var(--l);z-index:5;padding:4px}
 nav button{flex:1;padding:11px;color:var(--g);display:grid;place-items:center;border-radius:99px;position:relative;transition:.2s}
 nav .on{color:var(--p);background:var(--ps)}
-nav i{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--p);color:#fff;font:600 11px/17px Prompt;text-align:center;padding:0 4px;font-style:normal}
+nav i{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--p);color:#fff;font:600 11px/17px 'IBM Plex Sans Thai';text-align:center;padding:0 4px;font-style:normal}
 body.nest nav,body.nest #fab{display:none}
 #fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #e8457c80;z-index:6;transition:.15s}
 #fab:active{transform:scale(.9)}
@@ -136,44 +136,44 @@ dialog.bs{margin:auto auto calc(10px + env(safe-area-inset-bottom))}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2a2930;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* v3 glass */
-:root{--gr:linear-gradient(135deg,#ff7aa8,#e8457c 55%,#c92f78);--gb:#ffffffb8;--gs:0 8px 28px #e8457c1f;--gl:#ffffff80}
-@media(prefers-color-scheme:dark){:root{--gb:#ffffff22;--gs:0 8px 28px #0006;--gl:#2a1622b3}}
-body{background:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70vmax 55vmax at 0 -8%,#ffbcd6,transparent 62%),radial-gradient(60vmax 50vmax at 105% 25%,#ffd8c4,transparent 60%),radial-gradient(70vmax 60vmax at 15% 108%,#e8c8ff,transparent 62%),#fdf2f7}
-@media(prefers-color-scheme:dark){body::before{background:radial-gradient(70vmax 55vmax at 0 -8%,#5a1636,transparent 62%),radial-gradient(60vmax 50vmax at 105% 30%,#3d1d4f,transparent 60%),radial-gradient(70vmax 60vmax at 15% 108%,#5a2a1d,transparent 62%),#0d070b}}
-.post,.it,.nt,.top,.pf{background:linear-gradient(135deg,#ffffffb3,#ffe3efa6);border:1px solid var(--gb);box-shadow:var(--gs)}
+/* v4 premium */
+:root{--p:#27407a;--pb:#27407a;--ps:#edf1f9;--g:#667085;--l:#e4e7ec;--b:#f4f5f8;--c:#fff;--t:#101828;--gl:#ffffffe6;--sh:0 1px 2px #1018280a,0 6px 20px #1018280d}
+@media(prefers-color-scheme:dark){:root{--p:#a3b8f7;--pb:#3b5cb8;--ps:#182139;--g:#98a2b3;--l:#242b3a;--b:#0a0d14;--c:#121722;--t:#eef1f7;--gl:#121722e6;--sh:0 1px 2px #0006}}
+.glass{background:var(--gl);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px)}
+#auth{background:var(--b)}
+.ac{max-width:380px;background:var(--c);border:1px solid var(--l);border-radius:20px;padding:34px 26px 26px;box-shadow:var(--sh)}
+.ac .lg{width:60px;color:var(--p);margin-bottom:12px}
+.wm{font-size:22px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--t)}
+.sub{font-size:13px;margin:4px 0 24px}
+.tabs,.fld,.seg{border-radius:10px}.tabs button,.seg button{border-radius:8px}
+.fld{background:var(--b)}.fld:focus{border-color:var(--p);box-shadow:0 0 0 3px #27407a26}
+.pb,#fab,.mb.me,.nt .ni,nav i{background:var(--pb)}
+.pb{border-radius:10px}.pa button{border-radius:10px}
+.nt .ni.r{background:#1f8a5f}.nt .ni.c{background:#3b6fd8}
+header b{font-size:17px}
+.post,.it,.nt,.top,.pf{background:var(--c);border:1px solid var(--l);border-radius:16px;box-shadow:var(--sh)}
 .post{content-visibility:auto;contain-intrinsic-size:auto 150px}
-.post.cm{background:none;border:0;border-bottom:1px solid var(--l);box-shadow:none}
-.post.cm.sub{padding-left:10px;border-left:2px solid #e8457c40}
-.nt.nw{background:linear-gradient(135deg,#ffd0e3d9,#ffb3d0b3)}
-.post[data-t]:active,.it:active,.nt:active{background:var(--ps)}
-dialog{background:linear-gradient(135deg,#ffffffcc,#ffd0e4b3 58%,#ecd0ffa6);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid #ffffffb3;box-shadow:0 24px 70px #e8457c40}
-dialog::backdrop{background:#4a123055;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-textarea:focus-visible,input:focus-visible{outline:0}
-.ch{margin-bottom:10px}
-.cp textarea{background:#ffffff59;border:1px solid #ffffff99;border-radius:16px;padding:12px 14px;min-height:130px;transition:.2s}
-.cp textarea:focus,.fld:focus{border-color:var(--p);box-shadow:0 0 0 4px #e8457c26}
-.fld{background:#ffffff66;border-color:#ffffffa6}
-.cf{border-top:1px solid #ffffff80;margin-top:10px}
-.pb,#fab{background:var(--gr)}
-.pb{box-shadow:0 4px 14px #e8457c55}
-nav{box-shadow:0 10px 34px #e8457c2e,inset 0 1px 0 #ffffffb3,0 0 0 1px var(--gb)}
-nav .on{background:#e8457c1f}
-.seg{background:#ffffff73;border:1px solid var(--gb)}
-.sr input,.cb input[type=text]{background:#ffffff80;border:1px solid var(--gb)}
-.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-height:none}
+.post.cm{background:none;border:0;border-bottom:1px solid var(--l);border-radius:0;box-shadow:none}
+.post.cm.sub{padding-left:10px;border-left:2px solid var(--l)}
+.nt.nw,.post[data-t]:active,.it:active,.nt:active{background:var(--ps)}
+nav{border-radius:18px;box-shadow:0 8px 28px #1018281f,0 0 0 1px var(--l)}
+nav button{border-radius:14px}nav .on{background:var(--ps)}
+#fab{border-radius:16px;box-shadow:0 8px 20px #27407a55}
+.seg,.sr input,.cb input[type=text]{background:var(--c);border:1px solid var(--l)}
+dialog{background:var(--c);border:1px solid var(--l);border-radius:20px;box-shadow:0 24px 60px #10182840}
+dialog::backdrop{background:#10182873;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.cp textarea{background:var(--b);border:1px solid var(--l);border-radius:12px;padding:12px 14px;min-height:130px}
+.cp textarea:focus{border-color:var(--p)}.cf{margin-top:10px}
+.av{overflow:hidden;background:hsl(var(--h,220) 30% 91%);color:hsl(var(--h,220) 40% 28%)}
+.av img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-height:none}
+@media(prefers-color-scheme:dark){.av{background:hsl(var(--h,220) 25% 22%);color:hsl(var(--h,220) 60% 82%)}}
 .lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.lks a{padding:5px 12px;border-radius:99px;background:#ffffff80;border:1px solid var(--gb);color:var(--p);font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lks a{padding:5px 12px;border-radius:8px;background:var(--b);border:1px solid var(--l);color:var(--p);font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tg{color:var(--p);font-size:13px;padding:2px 0 8px 62px;display:block}
-.rp{margin-left:40px}
-.cm .acts{justify-content:flex-start;gap:14px}
-#rx{padding:0 6px}
-@media(prefers-color-scheme:dark){
-.post,.it,.nt,.top,.pf{background:linear-gradient(135deg,#ffffff14,#e8457c1c)}
-.nt.nw{background:linear-gradient(135deg,#e8457c40,#e8457c22)}
-dialog{background:linear-gradient(135deg,#3a1c2cd9,#2a1a3ed1);border-color:#ffffff26}
-.seg,.sr input,.cb input[type=text],.fld,.cp textarea,.lks a{background:#ffffff1a}}
+.rp{margin-left:40px}.cm .acts{justify-content:flex-start;gap:14px}#rx{padding:0 6px}
+.acts .l.on svg{fill:var(--p)}.acts .r.on{color:#1f8a5f}
+.hd span{min-width:0}.mn{flex:none;margin-left:auto;color:var(--g);padding:0 4px;align-self:center}.mn svg{width:20px;height:20px}.mn circle{fill:currentColor}
+.sh button:disabled{opacity:.45}.sh .dg{color:#d92d20}.sh small{margin-left:6px}
 </style>
 </head>
 <body>
@@ -213,13 +213,13 @@ const I={home:ic('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'),sr:ic('<circle cx=
 msg:ic('<path d="M3 5h18v12H8l-5 4z"/>'),me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
 heart:ic('<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>'),rt:ic('<path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/>'),
 cm:ic('<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>'),img:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L5 20"/>'),
-send:ic('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>')};
+send:ic('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),ed:ic('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'),tr:ic('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'),mo:ic('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>')};
 let A=JSON.parse(localStorage.accs||'{}'),cu=localStorage.cu,adding=0,C={},TT={},PM={},R=0,timer,unread=0;
 if(!A[cu]&&localStorage.me){const o=JSON.parse(localStorage.me);A[o.u]=o;cu=o.u}
-let RP,TG,NQ;const rst=()=>{rst();TT={}},stale=()=>{TT={}},M=()=>A[cu],save=()=>{localStorage.accs=JSON.stringify(A);localStorage.cu=cu||''};
+let RP,TG,NQ,TL,JT={};const rst=()=>{C={};TT={}},stale=()=>{TT={}},M=()=>A[cu],save=()=>{localStorage.accs=JSON.stringify(A);localStorage.cu=cu||''};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2800)};
 const api=async(a,d={},quiet)=>{if(API.includes('วาง_')){toast('ยังไม่ได้ตั้งค่า API');return null}
- try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({a,t:M()&&M().t,...d})})).json();
+ try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({...d,a,t:M()&&M().t})})).json();
  if(j.e){if(j.e=='auth')return drop();if(!quiet)toast(j.e);return null}return j}catch(x){if(!quiet)toast('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง');return null}};
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'ตอนนี้':s<3600?~~(s/60)+' น.':s<864e2?~~(s/3600)+' ชม.':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
@@ -274,13 +274,13 @@ function route(){if(!M()||adding)return;const h=location.hash.slice(1),i=h.index
 
 /* feed */
 const rank=l=>{const s=l.map(p=>{const b=p.o||p,age=(Date.now()-p.ts)/36e5,e=(b.l||0)*2+(b.rp||0)*3+(b.q||0)*3+(b.c||0)*2;
- return[p,(e+1)**.6/(age+2)**.8*(.5+Math.random())*(e<3&&age<6?1.5:1)]}).sort((x,y)=>y[1]-x[1]),n={};
+ return[p,(e+1)**.6/(age+2)**.8*(.5+(JT[b.id]||(JT[b.id]=Math.random())))*(e<3&&age<6?1.5:1)]}).sort((x,y)=>y[1]-x[1]),n={};
  return s.map(([p,v])=>{const u=(p.o||p).u;n[u]=(n[u]||0)+1;return[p,v*.7**(n[u]-1)]}).sort((x,y)=>y[1]-x[1]).map(x=>x[0])};
 const acts=b=>`<div class="acts"><button data-a="c" data-id="${b.id}" aria-label="คอมเมนต์">${I.cm}<span>${b.c||''}</span></button><button class="r ${b.rm?'on':''}" data-a="r" data-id="${b.id}" aria-label="รีโพสต์">${I.rt}<span>${(b.rp+b.q)||''}</span></button><button class="l ${b.lm?'on':''}" data-a="l" data-id="${b.id}" aria-label="ถูกใจ">${I.heart}<span>${b.l||''}</span></button></div>`;
 const mini=o=>`<div class="hd"><b>${E(o.n)}</b><span>@${E(o.u)} · ${ago(o.ts)}</span></div><div class="tx">${tx(o.x)}</div>${med(o.m)}`;
 function card(p,big){const rp=p.k=='r',b=rp?p.o:p;if(!b)return'';PM[b.id]=b;
- return `<article class="post ${big?"fx":""}" ${big?'':`data-t="${b.id}"`}>${rp?`<div class="rt">${I.rt}${E(p.n)} รีโพสต์</div>`:''}<div class="row">${av(b)}<div class="bd"><div class="hd"><b>${E(b.n)}</b><span>@${E(b.u)} · ${ago(b.ts)}</span></div><div class="tx">${tx(b.x)}</div>${med(b.m)}${b.k=='q'&&b.o?`<div class="qt" data-t="${b.o.id}">${mini(b.o)}</div>`:''}${acts(b)}</div></div></article>`}
-const cmt=(c,s)=>{PM[c.id]=c;return `<article class="post cm ${s?'sub':''}"><div class="row">${av(c,'s')}<div class="bd"><div class="hd"><b>${E(c.n)}</b><span>@${E(c.u)} · ${ago(c.ts)}</span></div><div class="tx">${tx(c.x)}</div>${med(c.m)}<div class="acts"><button class="l ${c.lm?'on':''}" data-a="l" data-id="${c.id}" aria-label="ถูกใจ">${I.heart}<span>${c.l||''}</span></button><button data-rp="${c.id}" data-un="${E(c.u)}" aria-label="ตอบกลับ">${I.cm}<span>ตอบกลับ</span></button></div></div></div></article>`};
+ return `<article class="post ${big?"fx":""}" ${big?'':`data-t="${b.id}"`}>${rp?`<div class="rt">${I.rt}${E(p.n)} รีโพสต์</div>`:''}<div class="row">${av(b)}<div class="bd"><div class="hd"><b>${E(b.n)}</b><span>@${E(b.u)} · ${ago(b.ts)}${b.e?' · แก้ไขแล้ว':''}</span>${own(b)}</div><div class="tx">${tx(b.x)}</div>${med(b.m)}${b.k=='q'&&b.o?`<div class="qt" data-t="${b.o.id}">${mini(b.o)}</div>`:''}${acts(b)}</div></div></article>`}
+const cmt=(c,s)=>{PM[c.id]=c;return `<article class="post cm ${s?'sub':''}"><div class="row">${av(c,'s')}<div class="bd"><div class="hd"><b>${E(c.n)}</b><span>@${E(c.u)} · ${ago(c.ts)}${c.e?' · แก้ไขแล้ว':''}</span>${own(c)}</div><div class="tx">${tx(c.x)}</div>${med(c.m)}<div class="acts"><button class="l ${c.lm?'on':''}" data-a="l" data-id="${c.id}" aria-label="ถูกใจ">${I.heart}<span>${c.l||''}</span></button><button data-rp="${c.id}" data-un="${E(c.u)}" aria-label="ตอบกลับ">${I.cm}<span>ตอบกลับ</span></button></div></div></div></article>`};
 const dedupe=l=>{const s=new Set;return l.filter(p=>{const k=p.k=='r'&&p.o?p.o.id:p.id;return s.has(k)?0:s.add(k)})};
 function home(a,ok){T('หน้าแรก');const m=localStorage.fm||'r';
  swr('feed','feed',{},ok,j=>{const f0=p=>p.u==cu&&p.ts>Date.now()-6e4,l=dedupe(m=='r'?rank(j.p):[...j.p].sort((a,b)=>b.ts-a.ts)).sort((a,b)=>f0(b)-f0(a));
@@ -294,7 +294,7 @@ function thread(id,ok){T('โพสต์');let cs=[],tgt='',op=new Set;
   $('#tc').innerHTML=`<div class="sec">${cs.length?'ความคิดเห็น '+cs.length:'ยังไม่มีความคิดเห็น'}</div>`+cs.filter(c=>!has(c)).map(c=>{const r=rp[c.id],o=op.has(c.id);return cmt(c)+(r?`<button class="tg" data-tg="${c.id}">${o?'ซ่อนการตอบกลับ':'ดูการตอบกลับ '+r.length+' รายการ'}</button><div class="rp" ${o?'':'hidden'}>${r.map(x=>cmt(x,1)).join('')}</div>`:'')}).join('')};
  const load=async()=>{const j=await api('thread',{id});if(!j||!ok())return;PM[j.p.id]=j.p;$('#tb').innerHTML=card(j.p.k=='r'?{...j.p,k:'p'}:j.p,1);cs=j.c;draw()};
  load();
- RP=(c,u)=>{tgt=c;const i=$('#ci');i.placeholder='ตอบกลับ @'+u;i.value='@'+u+' ';$('#rx').hidden=0;i.focus()};
+ TL={load,edit:(i,x)=>{const c=cs.find(y=>y.id==i);if(c){c.x=x;c.e=1}draw()},del:i=>{cs=cs.filter(c=>c.id!=i&&c.w!=i);draw()}};RP=(c,u)=>{tgt=c;const i=$('#ci');i.placeholder='ตอบกลับ @'+u;i.value='@'+u+' ';$('#rx').hidden=0;i.focus()};
  TG=c=>{op.has(c)?op.delete(c):op.add(c);draw()};
  $('#rx').onclick=()=>{tgt='';$('#ci').placeholder='ตอบกลับ…';$('#ci').value='';$('#rx').hidden=1};
  $('#cf').onsubmit=async e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;const w=tgt,tmp={id:'t'+Date.now(),u:cu,n:M().n,a:M().a||'',x,m:'',k:'c',w,ts:Date.now(),l:0,lm:false};
@@ -324,11 +324,11 @@ function prof(u,ok){T('โปรไฟล์');const own=u==cu;
    d.showModal();$('#cx').onclick=()=>d.close();
    $('#pf').onchange=e=>{f=e.target.files[0];if(f)$('#pp').innerHTML=`<a class="av xl"><img alt="" src="${URL.createObjectURL(f)}"></a>`};
    $('#sv').onclick=async()=>{$('#sv').disabled=1;let a;if(f){toast('กำลังอัปโหลดรูป…');a=await upload(f,320);if(a===null){$('#sv').disabled=0;return}}
-    const r=await api('upd',{n:$('#en').value,b:$('#eb').value,lk:$('#el').value,a});if(r){d.close();rst();route()}else $('#sv').disabled=0}}}})}
+    const lk=$('#el').value.split(/\s+/).filter(Boolean).map(u=>/^https?:\/\//i.test(u)?u:'https://'+u).join('\n'),r=await api('upd',{n:$('#en').value.trim(),b:$('#eb').value,lk,av:a});if(r){d.close();Object.assign(M(),r);save();$('#ha').innerHTML=av(M(),'s');const pc=C['u_'+cu];pc&&Object.assign(pc,r);TT={};route();toast('บันทึกโปรไฟล์แล้ว')}else $('#sv').disabled=0}}}})}
 
 /* actions */
 main.onclick=async e=>{const q=s=>e.target.closest(s);let t;
- if(q('a[href]'))return;if(t=q('[data-tg]'))TG&&TG(t.dataset.tg);else if(t=q('[data-rp]'))RP&&RP(t.dataset.rp,t.dataset.un);else if(t=q('[data-a]')){const id=t.dataset.id,k=t.dataset.a;if(k=='c')return go('p/'+id);if(k=='r')return sheet(id);
+ if(q('a[href]'))return;if(t=q('[data-mn]'))return menu(t.dataset.mn);if(t=q('[data-tg]'))TG&&TG(t.dataset.tg);else if(t=q('[data-rp]'))RP&&RP(t.dataset.rp,t.dataset.un);else if(t=q('[data-a]')){const id=t.dataset.id,k=t.dataset.a;if(k=='c')return go('p/'+id);if(k=='r')return sheet(id);
   const on=!t.classList.contains('on'),s=t.querySelector('span'),n=+s.textContent||0;t.classList.toggle('on',on);s.textContent=Math.max(0,n+(on?1:-1))||'';
   if(!await api('like',{id})){t.classList.toggle('on',!on);s.textContent=n||''}}
  else if(t=q('[data-z]'))zoom(t.dataset.z);
@@ -355,6 +355,28 @@ function compose(ref){const d=$('#dlg'),o=ref&&PM[ref];let file;d.className='';d
   let m='';if(file){m=await upload(file);if(m===null)return undo()}
   if(await api('post',{x,m,k:ref?'q':'p',r:ref||''})){TT={};sync()}else undo()}}
 
+/* เมนูเจ้าของโพสต์: แก้ไข (ภายใน 10 นาที) / ลบ */
+const WIN=6e5,own=o=>o.u==cu?`<button class="mn" data-mn="${o.id}" aria-label="ตัวเลือก">${I.mo}</button>`:'';
+const patch=(id,f)=>{const s=o=>{if(!o)return;o.id==id&&f(o);o.o&&s(o.o)};PM[id]&&f(PM[id]);Object.values(C).forEach(v=>Array.isArray(v&&v.p)&&v.p.forEach(s))};
+function menu(id){const o=PM[id];if(!o||o.u!=cu)return;if(/^t\d{10,}$/.test(id))return toast('กำลังโพสต์ รอสักครู่');
+ const d=$('#dlg'),can=Date.now()-o.ts<WIN,cm=o.k=='c';d.className='bs';
+ d.innerHTML=`<div class="sh"><button id="m1" ${can?'':'disabled'}>${I.ed} แก้ไข${can?'':'<small class="x">เกิน 10 นาทีแล้ว</small>'}</button><button id="m2" class="dg">${I.tr} ลบ${cm?'ความคิดเห็น':'โพสต์'}</button></div>`;
+ d.showModal();d.onclick=e=>e.target==d&&d.close();
+ $('#m1').onclick=()=>{d.close();edit(id)};
+ $('#m2').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.innerHTML=I.tr+' แตะอีกครั้งเพื่อยืนยันการลบ';return}d.close();del(id)}}
+function edit(id){const o=PM[id],d=$('#dlg');d.className='';d.onclick=null;
+ d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><span class="pv" id="tl"></span><button class="pb" id="go">บันทึก</button></div><textarea id="tx" maxlength="300"></textarea><div class="cf"><span class="pv">แก้ไขได้ภายใน 10 นาทีหลังโพสต์</span><span id="ct"></span></div></div>`;
+ const t=$('#tx'),cnt=()=>$('#ct').textContent=300-t.value.length,tick=()=>{const s=~~((WIN-(Date.now()-o.ts))/1e3);$('#tl').textContent=s>0?'เหลือ '+~~(s/60)+':'+String(s%60).padStart(2,'0'):'หมดเวลาแก้ไข';if(s<=0)$('#go').disabled=1},k=setInterval(tick,1e3);
+ t.value=o.x;cnt();tick();d.showModal();t.focus();t.oninput=cnt;d.onclose=()=>clearInterval(k);$('#cx').onclick=()=>d.close();
+ $('#go').onclick=async()=>{const x=t.value.trim();if(!x&&!o.m)return toast('เขียนอะไรสักหน่อย');if(x==o.x)return d.close();$('#go').disabled=1;
+  if(!await api('edit',{id,x}))return $('#go').disabled=0;
+  d.close();patch(id,p=>{p.x=x;p.e=1});TT={};o.k=='c'?TL&&TL.edit(id,x):route();toast('แก้ไขแล้ว')}}
+async function del(id){const o=PM[id];if(!o)return;const cm=o.k=='c',bak=Object.values(C).map(v=>[v,v&&v.p]);
+ if(cm)TL&&TL.del(id);else{Object.values(C).forEach(v=>Array.isArray(v&&v.p)&&(v.p=v.p.filter(p=>p.id!=id&&!(p.k=='r'&&p.o&&p.o.id==id))));
+  /^p\//.test(location.hash.slice(1))?(history.length>1?history.back():go('')):route()}
+ toast('ลบแล้ว');
+ if(await api('del',{id}))TT={};else{TT={};bak.forEach(([v,p])=>v&&p&&(v.p=p));cm?TL&&TL.load():route()}}
+
 /* แชต */
 async function msg(a,ok){T('ข้อความ');
  main.innerHTML=`<form class="sr" id="sf"><input id="si" placeholder="ค้นหา @ชื่อผู้ใช้ เพื่อเริ่มแชต" autocapitalize="none"><button class="sb" aria-label="ไป">${I.send}</button></form><div id="ib">${SK}</div>`;
@@ -372,7 +394,7 @@ function chat(peer,ok){T('@'+peer);let n=-1;
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M()&&!adding){poll();const h=location.hash.slice(1);if(!h||h=='notif')route()}});
 boot();
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.rl&&!$('#dlg').open){window.rl=1;location.reload()}})}
 </script>
 </body>
 </html>
