@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>stupop</title>
 <meta name="theme-color" content="#27407a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--p:#e8457c;--pd:#cf3669;--ps:#fde9f0;--g:#6e6e78;--l:#e5e5ea;--b:#f2f2f7;--c:#fff;--t:#1c1b20;--gl:#ffffffcc;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--ps:#3b1a29;--g:#9a9aa3;--l:#2c2c2e;--b:#000;--c:#1c1c1e;--t:#f2f2f7;--gl:#1c1c1ecc}}
@@ -447,5 +447,100 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M()&&!add
 boot();
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.rl&&!$('#dlg').open){window.rl=1;location.reload()}})}
 </script>
+<!-- stupop v5 add-on -->
+<style>
+/* กันซูมอัตโนมัติ: iOS ซูมเมื่อช่องพิมพ์ตัวอักษร < 16px */
+input,textarea{font-size:16px!important}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+/* หน้าตา */
+header{border-bottom:1px solid var(--l)}.hl{display:none}
+.post,.it,.nt,.pf,.top{border-radius:18px}
+.post[data-t],.it{transition:transform .12s,background .15s}
+.post[data-t]:active,.it:active{transform:scale(.992)}
+.seg{background:var(--c);border:1px solid var(--l)}
+.seg .on{background:var(--pb);color:#fff;box-shadow:none}
+nav{background:var(--gl);border-radius:20px}
+nav .on{background:var(--pb);color:#fff}
+nav i{border:2px solid var(--c);box-sizing:content-box;top:3px}
+#fab{background:linear-gradient(135deg,#3b5cb8,#27407a)}
+.pb{font-weight:600}.pb:hover{filter:brightness(1.08)}
+.ac{border-radius:24px}.ac .lg{width:72px;padding:0}
+.hd b{font-size:15px}.tx{line-height:1.6}
+.acts button{border-radius:10px}.acts .l.on{color:#e0245e}.acts .l.on svg{fill:#e0245e}
+.mb{border:1px solid var(--l);box-shadow:var(--sh);padding:8px 13px 6px}
+.mb.me{border-color:transparent}
+.mb .sd{display:block;font-size:12px;color:var(--p);margin-bottom:2px}
+.mb.me small{text-align:right}
+.cb input[type=text]{border-radius:99px}
+.it.un{border-color:var(--p);background:var(--ps)}
+.it.un .tx{color:var(--t);font-weight:500}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pb)}
+.gp{padding:0 14px 6px}
+.em{padding:56px 24px}
+/* ปุ่มปิดเบลอหลังเปิดดู */
+.hv{position:absolute;top:8px;left:8px;z-index:2;display:flex;gap:5px;align-items:center;padding:5px 11px;border-radius:99px;background:#101828b8;color:#fff;font-size:12px;font-weight:500;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hv svg{width:14px;height:14px}.sn.b .hv{display:none}
+/* ป๊อปอัปต้อนรับ */
+#wel{margin:auto;max-width:340px;text-align:center;padding:30px 24px 22px}
+#wel img{width:76px;height:76px;border-radius:20px;box-shadow:var(--sh)}
+#wel h2{margin:14px 0 2px;font-size:22px;font-weight:600;letter-spacing:.2em}
+#wel .wt{color:var(--p);font-weight:600;font-size:17px}
+#wel p{margin:8px 0}#wel small{display:block;color:var(--g);margin-bottom:18px}
+</style>
+<script>
+(()=>{
+/* ป๊อปอัปต้อนรับ (ขึ้นทุกครั้งที่เปิดเว็บใหม่) */
+let shown=0;try{shown=sessionStorage.stw}catch(e){}
+if(!shown){const d=document.createElement('dialog');d.id='wel';
+ d.innerHTML=`<img src="icon-192.png" alt=""><h2>STUPOP</h2><p class="wt">พื้นที่ของคนเสี่ยง</p><p>สามารถลงได้ทุกอย่าง<br>ไม่สบายใจกับเนื้อหาไหน เบลอ ซ่อน หรือเลื่อนผ่านได้เลย</p><small>ยกเว้นเนื้อหาที่ผิดกฎหมาย</small><button class="pb big" id="wok">เข้าใจแล้ว เข้าสู่เว็บ</button>`;
+ document.body.append(d);d.showModal();d.addEventListener('cancel',e=>e.preventDefault());
+ $('#wok').onclick=()=>{try{sessionStorage.stw=1}catch(e){}d.close()}}
+
+/* ปิดเบลอได้หลังเปิดดูแล้ว */
+const hv=()=>main.querySelectorAll('.sn[data-sk]:not(.b)').forEach(w=>{if(!w.querySelector('.hv'))w.insertAdjacentHTML('beforeend',`<button class="hv" data-hv="${w.dataset.sk}">${I.eye} ซ่อน</button>`)});
+new MutationObserver(hv).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-hv]');if(!t)return;e.stopPropagation();e.preventDefault();const k=t.dataset.hv;RV.delete(k);
+ document.querySelectorAll(`.sn[data-sk="${k}"]`).forEach(w=>{w.classList.add('b');const i=w.querySelector('img[data-full]');if(i)i.src=i.src.replace(/=w\d+$/,'=w24');
+  const f=w.querySelector('iframe');if(f){const m=f.src.match(/\/d\/([^/]+)\//);if(m)f.outerHTML=`<div class="vb" data-v="${m[1]}"></div>`}})},true);
+
+/* แจ้งเตือนแชท (ดอทบนแท็บข้อความ + toast + จำนวนในชื่อแท็บ) */
+let INB=[],lastN=null;
+const SN=()=>{try{return JSON.parse(localStorage['cs_'+cu]||'{}')}catch(e){return{}}};
+const unr=c=>c.f&&c.f!=cu&&c.ts>(SN()[c.u]||0);
+function ub(){const n=INB.filter(unr).length,b=$('#nv [data-v=msg]');if(!b)return;b.querySelector('i')?.remove();if(n)b.insertAdjacentHTML('beforeend',`<i>${n>9?'9+':n}</i>`);document.title=(n?`(${n}) `:'')+'stupop'}
+function seen(k,ts){const s=SN();if((s[k]||0)<ts){s[k]=ts;localStorage['cs_'+cu]=JSON.stringify(s)}ub()}
+async function chk(){if(!M()||adding)return;const j=await api('inbox',{},1);if(!j)return;INB=j.c;
+ const nw=Math.max(0,...INB.filter(unr).map(c=>c.ts));
+ if(lastN!==null&&nw>lastN){const c=INB.find(x=>x.ts==nw);if(c&&location.hash.slice(1)!='chat/'+c.u)toast('💬 '+c.n+(c.g&&c.fn?' · '+c.fn:'')+': '+(c.x||'').slice(0,30))}
+ lastN=Math.max(lastN||0,nw);ub()}
+const op=poll;window.poll=async()=>{await op();chk()};
+setInterval(()=>document.hidden||chk(),2e4);
+document.addEventListener('visibilitychange',()=>document.hidden||chk());chk();
+
+/* หน้าข้อความ + สร้างกลุ่ม (สูงสุด 15 คนรวมเรา) */
+window.msg=async function(a,ok){T('ข้อความ');
+ main.innerHTML=`<form class="sr" id="sf"><input id="si" placeholder="ค้นหา @ชื่อผู้ใช้ เพื่อเริ่มแชต" autocapitalize="none"><button class="sb" aria-label="ไป">${I.send}</button></form><div class="pa gp"><button class="pb sm" id="ng">${I.plus} สร้างกลุ่ม</button></div><div id="ib">${SK}</div>`;
+ $('#sf').onsubmit=async e=>{e.preventDefault();const u=$('#si').value.trim().replace(/^@/,'').toLowerCase();if(u&&(await api('find',{u})||{}).ok)go('chat/'+u);else if(u)toast('ไม่พบผู้ใช้นี้')};
+ $('#ng').onclick=newGroup;
+ const paint=()=>{const b=$('#ib');if(b)b.innerHTML=INB.map(c=>{const u=unr(c);return `<div class="it row ${u?'un':''}" data-go="${E(c.u)}">${c.g?'<a class="av">👥</a>':av(c)}<div class="bd"><div class="hd"><b>${E(c.n)}</b><span>${c.g?'กลุ่ม':'@'+E(c.u)} · ${ago(c.ts)}</span></div><div class="tx">${c.g&&c.fn?E(c.fn)+': ':''}${E((c.x||'').slice(0,80))}</div></div>${u?'<span class="dot"></span>':''}</div>`}).join('')||'<p class="em">ยังไม่มีข้อความ</p>'};
+ if(INB.length)paint();const j=await api('inbox');if(!j||!ok())return;INB=j.c;paint();ub()};
+function newGroup(){const d=$('#dlg');d.className='';d.onclick=null;
+ d.innerHTML=`<div class="cp"><div class="ch"><button class="x" id="cx">ยกเลิก</button><button class="pb" id="gs">สร้างกลุ่ม</button></div><input class="fld" id="gn" maxlength="30" placeholder="ชื่อกลุ่ม"><textarea class="fld" id="gm" placeholder="ชื่อผู้ใช้ของสมาชิก คั่นด้วยเว้นวรรคหรือขึ้นบรรทัดใหม่ เช่น @aom @bank" style="min-height:90px;resize:none"></textarea><div class="pv">สูงสุด 15 คนรวมคุณ (เพิ่มได้อีก 14 คน)</div></div>`;
+ d.showModal();$('#cx').onclick=()=>d.close();
+ $('#gs').onclick=async()=>{const m=[...new Set($('#gm').value.toLowerCase().split(/[\s,]+/).map(s=>s.replace(/^@/,'')).filter(s=>s&&s!=cu))];
+  if(m.length>14)return toast('เพิ่มได้สูงสุด 14 คน (รวมคุณเป็น 15)');
+  $('#gs').disabled=1;const j=await api('gnew',{n:$('#gn').value.trim(),m});$('#gs').disabled=0;if(j){d.close();go('chat/g:'+j.id)}}}
+window.chat=function(peer,ok){const g=peer.slice(0,2)=='g:';T(g?'กลุ่ม':'@'+peer);let n=-1;
+ main.innerHTML=`<div id="th"></div><form class="cb glass" id="cf"><label class="ib" aria-label="แนบ">${I.img}<input type="file" id="cl" accept="image/*,video/*" hidden></label><input type="text" id="ci" placeholder="พิมพ์ข้อความ" autocomplete="off" maxlength="1000"><button class="sb" aria-label="ส่ง">${I.send}</button></form>`;
+ const load=async()=>{const j=await api('chat',{to:peer},1);if(!j||!ok())return;if(g&&j.g)T(j.g.n+' · '+j.g.k+' คน');
+  $('#th').innerHTML=j.m.map(m=>{const me=m.f==cu;return `<div class="mb ${me?'me':''}">${g&&!me?`<b class="sd">${E((j.nm||{})[m.f]||m.f)}</b>`:''}${m.x?E(m.x):''}${med(m.m)}<small>${ago(m.ts)}</small></div>`}).join('');
+  const l=j.m[j.m.length-1];if(l)seen(peer,+l.ts);
+  if(j.m.length!=n){n=j.m.length;scrollTo(0,document.body.scrollHeight)}};
+ load();timer=setInterval(()=>document.hidden||load(),8000);
+ $('#cl').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('กำลังอัปโหลด…');const m=await upload(f);if(m&&await api('send',{to:peer,x:'',m}))load()};
+ $('#cf').onsubmit=async e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;$('#ci').value='';if(await api('send',{to:peer,x}))load()}};
+})();
+</script>
+
 </body>
 </html>
